@@ -92,7 +92,7 @@ header .btn{min-height:42px;padding:8px 18px;font-size:15px;border-radius:14px}
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .split.rev{grid-template-columns:.95fr 1.05fr}
 .split.rev .art{order:-1}
-.art{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line);box-shadow:0 40px 120px #000c}
+.art{position:relative;--py:0px;border-radius:32px;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line);box-shadow:0 40px 120px #000c}
 .art img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .art:hover img{transform:scale(1.04)}
 .art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff1a,inset 0 0 80px #07080d}
@@ -104,7 +104,8 @@ header .btn{min-height:42px;padding:8px 18px;font-size:15px;border-radius:14px}
 .bul i .ic{width:20px;height:20px}
 .bul b{font-weight:700}
 .bul span{color:var(--mute)}
-@media (max-width:860px){.split,.split.rev{grid-template-columns:1fr;gap:32px}.split.rev .art{order:0}.art{aspect-ratio:4/3}}
+@media (max-width:860px){.split,.split.rev{grid-template-columns:1fr;gap:32px}.split.rev .art{order:0}.art{aspect-ratio:4/3}.art.has-phone{aspect-ratio:1/1}}
+@media (max-width:520px){.phone .scr .sl{zoom:.78}.phone .tb{zoom:.85}}
 
 /* возможности: сетка */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px}
@@ -135,7 +136,7 @@ header .btn{min-height:42px;padding:8px 18px;font-size:15px;border-radius:14px}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* тарифы */
-.plans-head{position:relative;border-radius:32px;overflow:hidden;margin-top:40px;aspect-ratio:3/1;border:1px solid var(--line)}
+.plans-head{position:relative;--py:0px;border-radius:32px;overflow:hidden;margin-top:40px;aspect-ratio:3/1;border:1px solid var(--line)}
 .plans-head img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .plans-head::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 60%)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-70px;position:relative;z-index:2;padding:0 14px}
@@ -198,6 +199,74 @@ footer .links{display:flex;gap:22px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-bg,.scroll::after{animation:none}}
+
+/* ── анимации ── */
+.hero-bg{animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1.04) translate(0,0) rotate(0)}50%{transform:scale(1.09) translate(-1.2%,.8%) rotate(.6deg)}100%{transform:scale(1.06) translate(.8%,-.6%) rotate(-.4deg)}}
+.glow{position:absolute;z-index:-1;left:72%;top:46%;width:46vmin;height:46vmin;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#ffb35c55 0,#ff8a4c22 40%,transparent 70%);mix-blend-mode:screen;animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+#stars{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hero-in>*{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}.hero-in>*:nth-child(4){animation-delay:.36s}.hero-in>*:nth-child(5){animation-delay:.48s}
+@keyframes up{to{opacity:1;transform:none}}
+.grad{background-size:200% 100%;animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.rv{transition-delay:var(--d,0s)}
+.btn{overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn:hover::after{left:130%}
+.btn:not(.ghost):hover{box-shadow:0 0 0 4px #ffc46b22,0 16px 44px #ff8a4c66,inset 0 1px 0 #ffffff80}
+.btn.vio:hover{box-shadow:0 0 0 4px #a78bfa22,0 16px 44px #8b6cf066,inset 0 1px 0 #ffffff80}
+.cell .t,.bul i{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.cell:hover .t{transform:translateY(-2px) rotate(-6deg);box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #ffc46b22}
+.steps .n{animation:bob 3s ease-in-out infinite}
+.steps li:nth-child(2) .n{animation-delay:.4s}.steps li:nth-child(3) .n{animation-delay:.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.art img{animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:scale(1.08) translateY(var(--py,0px))}50%{transform:scale(1.08) translateY(calc(var(--py,0px) - 10px))}}
+.plans-head img{animation:float 10s ease-in-out infinite}
+
+/* телефон с экранами мини-приложения */
+.art.has-phone img{filter:brightness(.55) saturate(1.1)}
+.phone{position:absolute;left:50%;top:50%;width:41.8%;aspect-ratio:9/18.5;transform:translate(-50%,-50%) rotate(-4deg);border-radius:34px;padding:8px;
+  background:#05060a;border:1px solid #2c3045;box-shadow:0 30px 80px #000c,0 0 0 5px #10121b,0 0 60px #ffc46b22;animation:phonefloat 7s ease-in-out infinite}
+@keyframes phonefloat{0%,100%{transform:translate(-50%,-50%) rotate(-4deg)}50%{transform:translate(-50%,-53%) rotate(-2deg)}}
+.phone .scr{position:relative;height:100%;border-radius:27px;overflow:hidden;background:#0a0b12}
+.slides{display:flex;height:100%;width:300%;animation:slide 12s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes slide{0%,28%{transform:translateX(0)}33.3%,61%{transform:translateX(-33.333%)}66.6%,94%{transform:translateX(-66.666%)}100%{transform:translateX(0)}}
+.sl{width:33.333%;height:100%;padding:16px 12px 52px;display:flex;flex-direction:column;gap:8px;font-size:11px}
+.sl h4{font-size:13px;font-weight:800;color:var(--text);margin-bottom:2px}
+.pb{height:58px;border-radius:12px;background:linear-gradient(120deg,#2b1c3f,#6a3c7d 45%,#ffb35c);position:relative}
+.pa{position:absolute;left:10px;bottom:-16px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3d6,#ffc46b 60%,#ff9a4f);box-shadow:0 0 0 3px #0a0b12,0 0 0 4.5px var(--sun)}
+.pn{margin-top:20px;font-weight:800;font-size:14px;background:linear-gradient(90deg,var(--sun),#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pt{color:var(--mute);font-size:10px}
+.chips{display:flex;gap:4px}.chips span{font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px;background:#211a17;color:var(--sun);border:1px solid #6b5230}
+.chips span.v{background:#1d1730;color:var(--vio);border-color:#574a86}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{padding:8px;border-radius:10px;background:#12141f;border:1px solid var(--line);color:var(--mute);font-size:9.5px}
+.g2 b{display:block;color:var(--text);font-size:12px}
+.box{display:grid;place-items:center;height:96px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#3a2a5a,#12141f 70%);border:1px solid #574a86;color:var(--vio)}
+.box .ic{width:46px;height:46px;animation:shake 2.4s ease-in-out infinite}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}85%{transform:rotate(-5deg)}90%{transform:rotate(4deg)}}
+.odds{display:grid;gap:4px}
+.odds div{display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#12141f;border:1px solid var(--line);color:var(--mute);font-size:10px}
+.odds b{color:var(--lil)}.odds b .ic{width:12px;height:12px}
+.mbtn{margin-top:auto;padding:8px;border-radius:10px;text-align:center;font-weight:750;font-size:11px;background:linear-gradient(180deg,#ffd08a,var(--ember));color:#2a1200}
+.lot{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;background:#12141f;border:1px solid var(--line)}
+.lot i{width:28px;height:28px;border-radius:8px;flex:none}
+.lot div{flex:1;color:var(--mute);font-size:9.5px}.lot b{display:block;color:var(--text);font-size:11px}
+.lot span{color:var(--sun);font-weight:750;font-size:11px}
+.tb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:9px 4px 11px;background:#12141f;border-top:1px solid var(--line);color:var(--lil)}
+.tb .ic{width:17px;height:17px;opacity:.45}
+.tb span{animation:tabon 12s steps(1) infinite;opacity:.45}
+.tb .ic{opacity:1}
+.tb span:nth-child(2){animation-name:tab1}.tb span:nth-child(3){animation-name:tab2}.tb span:nth-child(4){animation-name:tab3}
+@keyframes tab1{0%{opacity:1;color:var(--sun)}33.3%{opacity:.45;color:var(--lil)}}
+@keyframes tab2{0%{opacity:.45}33.3%{opacity:1;color:var(--sun)}66.6%{opacity:.45;color:var(--lil)}}
+@keyframes tab3{0%{opacity:.45}66.6%{opacity:1;color:var(--sun)}}
+
+@media (prefers-reduced-motion:reduce){.hero-bg,.glow,.grad,.steps .n,.art img,.plans-head img,.phone,.slides,.box .ic,.tb span{animation:none}.hero-in>*{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
@@ -223,6 +292,8 @@ footer .links{display:flex;gap:22px}
 <main id="top">
   <div class="hero">
     <div class="hero-bg" role="img" aria-label="Солнечное затмение"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-in">
         <span class="eyebrow"><i></i>Telegram Business бот</span>
@@ -315,7 +386,32 @@ footer .links{display:flex;gap:22px}
 
     <section id="app">
       <div class="split rev">
-        <div class="art rv"><img src="img/app.jpg" alt="" loading="lazy" width="1024" height="1024"></div>
+        <div class="art has-phone rv"><img src="img/app.jpg" alt="" loading="lazy" width="1024" height="1024">
+          <div class="phone" aria-hidden="true"><div class="scr">
+            <div class="slides">
+              <div class="sl">
+                <div class="pb"><div class="pa"></div></div>
+                <div class="pn">Nova</div><div class="pt">Хранитель затмения</div>
+                <div class="chips"><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg> Eclipse +</span><span class="v">Tester</span></div>
+                <div class="g2"><div><b>1 240</b>монеты</div><div><b>ур. 14</b>уровень</div><div><b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 12c-3 0-5.5 3-5.5 5.5 0 2 1.5 3 3 3 1 0 1.6-.6 2.5-.6s1.5.6 2.5.6c1.5 0 3-1 3-3C17.5 15 15 12 12 12z"/><ellipse cx="6" cy="9.5" rx="1.8" ry="2.3"/><ellipse cx="9.5" cy="5.5" rx="1.8" ry="2.3"/><ellipse cx="14.5" cy="5.5" rx="1.8" ry="2.3"/><ellipse cx="18" cy="9.5" rx="1.8" ry="2.3"/></g></svg></b>питомец</div><div><b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.8" fill="#fff" stroke="none"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></g></svg></b>рамка</div></div>
+              </div>
+              <div class="sl">
+                <h4>Боксы</h4>
+                <div class="box"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.3l9 4.5"/></g></svg></div>
+                <div class="odds"><div>Баннеры<b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.8" fill="#fff" stroke="none"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></g></svg></b></div><div>Рамки<b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></g></svg></b></div><div>Ники<b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M7 16l3-8 3 8M8 13.5h4M15.5 11.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM17.3 11v5"/></g></svg></b></div><div>Питомцы<b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 12c-3 0-5.5 3-5.5 5.5 0 2 1.5 3 3 3 1 0 1.6-.6 2.5-.6s1.5.6 2.5.6c1.5 0 3-1 3-3C17.5 15 15 12 12 12z"/><ellipse cx="6" cy="9.5" rx="1.8" ry="2.3"/><ellipse cx="9.5" cy="5.5" rx="1.8" ry="2.3"/><ellipse cx="14.5" cy="5.5" rx="1.8" ry="2.3"/><ellipse cx="18" cy="9.5" rx="1.8" ry="2.3"/></g></svg></b></div></div>
+                <div class="mbtn">Открыть бокс</div>
+              </div>
+              <div class="sl">
+                <h4>Рынок</h4>
+                <div class="lot"><i style="background:linear-gradient(120deg,#2b1c3f,#ffb35c)"></i><div><b>Баннер «Аврора»</b>3 дня</div><span>420</span></div>
+                <div class="lot"><i style="background:linear-gradient(120deg,#1c2d48,#bfe0ff)"></i><div><b>Рамка «Иней»</b>2 дня</div><span>310</span></div>
+                <div class="lot"><i style="background:linear-gradient(120deg,#2a1d3f,#cdb8ff)"></i><div><b>Ник «Сумерки»</b>1 день</div><span>560</span></div>
+                <div class="lot"><i style="background:linear-gradient(120deg,#3a2a17,#ffc46b)"></i><div><b>Питомец «Лис»</b>3 дня</div><span>780</span></div>
+              </div>
+            </div>
+            <div class="tb"><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 20.5c1.6-4 4.7-5.8 8.2-5.8s6.6 1.8 8.2 5.8z"/></g></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.3l9 4.5"/></g></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 7h14l-2.3 7.5H7.7z"/><path d="M3 4h2.5l2.2 10.5"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></g></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 3.8 6.6 6.6 0 0 0 20 14.5z"/><circle cx="17.5" cy="5" r=".8" fill="currentColor" stroke="none"/><circle cx="20.5" cy="8.5" r=".6" fill="currentColor" stroke="none"/></g></svg></span></div>
+          </div></div>
+        </div>
         <div class="rv">
           <div class="kicker"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 20.5c1.6-4 4.7-5.8 8.2-5.8s6.6 1.8 8.2 5.8z"/></g></svg>Мини-приложение</div>
           <h2>Свой профиль внутри Telegram</h2>
@@ -450,6 +546,26 @@ footer .links{display:flex;gap:22px}
 (() => {
   const h = document.getElementById("hdr"), f = () => h.classList.toggle("solid", scrollY > 40);
   f(); addEventListener("scroll", f, { passive: true });
+
+  // ступенчатое появление в сетках
+  document.querySelectorAll(".bento,.steps,.plans,.trio,.bul").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--d", (i * 0.08) + "s")));
+  // мерцающие звёзды
+  const cv = document.getElementById("stars"), rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (cv && cv.getContext) {
+    const cx = cv.getContext("2d"); let W, H, S = [];
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+      S = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28, s: Math.random() * 1.5 + .4 })); };
+    size(); addEventListener("resize", size);
+    let on = true; new IntersectionObserver(e => on = e[0].isIntersecting).observe(cv);
+    const draw = t => { if (on) { cx.clearRect(0, 0, W, H); for (const z of S) { const a = .25 + .75 * Math.abs(Math.sin(z.p + t / 1000 * z.s)); cx.globalAlpha = a; cx.fillStyle = "#e6ecff"; cx.beginPath(); cx.arc(z.x, z.y, z.r, 0, 6.283); cx.fill(); } }
+      if (!rm) requestAnimationFrame(draw); };
+    requestAnimationFrame(draw);
+  }
+  // счётчик
+  const num = document.querySelector(".stats b");
+  if (num && !rm) { let done = false; new IntersectionObserver(e => { if (e[0].isIntersecting && !done) { done = true; const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1200); num.textContent = "~" + Math.round(285 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }).observe(num); }
+  // лёгкий параллакс картинок
+  if (!rm) { const arts = document.querySelectorAll(".art,.plans-head"); addEventListener("scroll", () => { for (const a of arts) { const r = a.getBoundingClientRect(), k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; a.style.setProperty("--py", (k * -24).toFixed(1) + "px"); } }, { passive: true }); }
   const els = document.querySelectorAll(".rv");
   if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
