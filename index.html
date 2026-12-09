@@ -66,7 +66,7 @@ header .btn{min-height:40px;padding:8px 16px;font-size:15px}
 /* возможности */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
 .card{padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
-.card .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px}
+.card .tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px}
 .card p{color:var(--mute);margin-top:6px;font-size:15px}
 .card.wide{grid-column:span 2}
 .card .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:9px;font-size:12px;font-weight:700;vertical-align:2px}
@@ -156,6 +156,41 @@ details p{color:var(--mute);padding:0 0 18px;max-width:720px}
 footer{padding:40px 0 48px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 footer a{color:var(--mute)}
+
+/* ── v2: иконки как в мини-приложении, чётче ── */
+:root{--mute:#a4aac6;--line:#24283a}
+.ic{display:inline-block;vertical-align:-.2em;flex:none}
+h2{font-weight:800;letter-spacing:-.025em}
+.card,.steps li,.facts div,.plan,.tbl{background:linear-gradient(180deg,#141726,#0f111a);border-color:#ffffff12;box-shadow:inset 0 1px 0 #ffffff0c}
+.card,.steps li,.facts div{transition:border-color .2s,transform .2s}
+.card:hover,.steps li:hover,.facts div:hover{border-color:#ffffff24;transform:translateY(-2px)}
+.card .tile{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;color:#E9E4FF;
+  background:radial-gradient(120% 120% at 30% 0,#2a2540,#151726 70%);border:1px solid #ffffff17;box-shadow:inset 0 1px 0 #ffffff14,0 6px 20px #0006}
+.card .tile .ic{width:24px;height:24px}
+.card .tile.gold{color:var(--sun);background:radial-gradient(120% 120% at 30% 0,#3a2a17,#1a1612 70%);border-color:#6b523060}
+.card .tile.ice{color:#bfe0ff;background:radial-gradient(120% 120% at 30% 0,#1c2d48,#111a2c 70%);border-color:#2a3a5a}
+.facts div{display:flex;flex-direction:column}
+.facts div>.ic{width:22px;height:22px;color:var(--sun);margin-bottom:10px}
+.feat i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#171a29;border:1px solid #ffffff12;color:#E9E4FF}
+.feat i .ic{width:19px;height:19px}
+.feat li{align-items:center}
+.plan h3{display:flex;align-items:center;gap:8px}
+.plan h3 .ic{width:22px;height:22px}
+.plan li b{display:inline-flex;align-items:center;gap:5px}
+.plan li b .ic{width:15px;height:15px;color:var(--sun)}
+.plan.max li b .ic{color:var(--vio)}
+td.y{color:var(--ok)}td.y .ic{width:18px;height:18px}
+td.n{color:#454a63}
+.badges span{display:inline-flex;align-items:center;gap:4px}.badges .ic{width:12px;height:12px}
+.tabbar{color:#E9E4FF}.tabbar .ic{width:22px;height:22px}
+.tiles b .ic{width:18px;height:18px;color:#E9E4FF}
+.tag{letter-spacing:.01em}
+.btn{box-shadow:0 8px 24px #ff8a4c33,inset 0 1px 0 #ffffff55}
+.btn.ghost{box-shadow:inset 0 1px 0 #ffffff10}
+.plan.max .btn{box-shadow:0 8px 24px #8b6cf044,inset 0 1px 0 #ffffff55}
+.cmds code{color:#E9E4FF;background:#151826;border-color:#ffffff14}
+.plan.gold{background:linear-gradient(180deg,#1f1813,#0f111a 65%);border-color:#6b5230}
+.plan.max{background:linear-gradient(180deg,#1b1630,#0f111a 65%);border-color:#574a86}
 </style>
 </head>
 <body>
@@ -208,10 +243,10 @@ footer a{color:var(--mute)}
   </div>
 
   <div class="facts">
-    <div><b class="num">~285</b><span>команд с точкой</span></div>
-    <div><b class="num">5 дней</b><span>бесплатно для всех</span></div>
-    <div><b class="num">от 10 ⭐</b><span>доступ после пробного</span></div>
-    <div><b>Mini App</b><span>профиль, боксы, рынок</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M10 2.5l1.8 4.9 4.9 1.8-4.9 1.8L10 15.9l-1.8-4.9L3.3 9.2l4.9-1.8z"/><path d="M18 13.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></g></svg><b class="num">~285</b><span>команд с точкой</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="4" y="9" width="16" height="11.5" rx="2"/><path d="M3 9h18M12 9v11.5M12 9C10 5 6.5 5 6.8 7.2 7 9 12 9 12 9zM12 9c2-4 5.5-4 5.2-1.8C17 9 12 9 12 9z"/></g></svg><b class="num">5 дней</b><span>бесплатно для всех</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg><b class="num">от 10</b><span>звёзд за 2 недели после пробного</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 2.5c3.5 2.5 5 6 5 10l-2 4.5H9l-2-4.5c0-4 1.5-7.5 5-10z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7 12.5l-2.5 2.5v3l3.5-1M17 12.5l2.5 2.5v3l-3.5-1M10.5 19.5 12 22l1.5-2.5"/></g></svg><b>Mini App</b><span>профиль, боксы, рынок</span></div>
   </div>
 
   <section id="features">
@@ -219,38 +254,38 @@ footer a{color:var(--mute)}
     <h2>Что умеет бот</h2>
     <div class="grid">
       <div class="card wide">
-        <div class="ic">👁</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></g></svg></div>
         <h3>Ловец <span class="tag free">бесплатно</span></h3>
         <p>Собеседник удалил сообщение или поправил текст? Бот сразу пришлёт вам, что там было. Работает в личных чатах через Telegram Business.</p>
       </div>
       <div class="card">
-        <div class="ic">💬</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/></g></svg></div>
         <h3>Автоответчик</h3>
         <p>Сам ответит, когда вы заняты или спите. Можно включить мут и автоответы по словам.</p>
       </div>
       <div class="card">
-        <div class="ic">🗂</div>
+        <div class="tile gold"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9h14v10a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19z"/><path d="M10 13h4"/></g></svg></div>
         <h3>Архив <span class="tag vip">Eclipse +</span></h3>
         <p>Диалоги с поиском, удалённый текст и медиа, текст до правки.</p>
       </div>
       <div class="card wide">
-        <div class="ic">✨</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M10 2.5l1.8 4.9 4.9 1.8-4.9 1.8L10 15.9l-1.8-4.9L3.3 9.2l4.9-1.8z"/><path d="M18 13.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></g></svg></div>
         <h3>Команды с точкой</h3>
         <p>Пишете команду прямо в личном чате, бот отвечает на месте. Около 285 команд: от анекдотов до расшифровки голосовых.</p>
         <div class="cmds"><code>.anekdot</code><code>.geo</code><code>.text</code><code>.twin</code><code>.snowball</code><code>/app</code><code>/help</code></div>
       </div>
       <div class="card">
-        <div class="ic">🎙</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M3.5 9.5v5h3.5l5 4.5v-14l-5 4.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g></svg></div>
         <h3>Расшифровка голосовых</h3>
         <p>Команда <code style="color:var(--moon)">.text</code> превратит голосовое в текст.</p>
       </div>
       <div class="card">
-        <div class="ic">🪞</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M8.2 14.5a4.5 4.5 0 0 0 7.6 0"/><circle cx="9" cy="9.8" r="1" fill="currentColor"/><circle cx="15" cy="9.8" r="1" fill="currentColor"/></g></svg></div>
         <h3>Двойник</h3>
         <p><code style="color:var(--moon)">.twin</code> мгновенно отвечает на приветствия и благодарности, коротко на фото, стикеры и голосовые.</p>
       </div>
       <div class="card">
-        <div class="ic">🎮</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M7 7h10a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.6 2.6 0 0 1-4.6 1L14.5 16h-5l-1.4 1.7a2.6 2.6 0 0 1-4.6-1l-.9-4.3A4.5 4.5 0 0 1 7 7z"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="17.5" cy="13.3" r=".9" fill="currentColor"/></g></svg></div>
         <h3>Игры вдвоём</h3>
         <p>Мини-игры прямо в переписке с другом. Например, снежки до трёх попаданий.</p>
       </div>
@@ -263,7 +298,7 @@ footer a{color:var(--mute)}
     <ol class="steps">
       <li><h3>Откройте бота</h3><p>Перейдите в <a href="https://t.me/Eclipse_nova_bot">@Eclipse_nova_bot</a> и нажмите «Старт».</p></li>
       <li><h3>Добавьте в Business</h3><p>Настройки Telegram → Telegram Business → Чат-боты → выберите Eclipse nova.</p></li>
-      <li><h3>Готово</h3><p>Бот начнёт ловить удалённые и изменённые сообщения. Настройки в «👑 Управление».</p></li>
+      <li><h3>Готово</h3><p>Бот начнёт ловить удалённые и изменённые сообщения. Настройки в «Управление».</p></li>
     </ol>
   </section>
 
@@ -274,11 +309,11 @@ footer a{color:var(--mute)}
       <div>
         <p class="lead">Команда <b>/app</b> открывает мини-приложение. Там подписки, профиль, боксы и рынок вещей.</p>
         <ul class="feat">
-          <li><i>👤</i><span>Профиль: баннер, цветной ник, рамка, питомец и титул. До двух значков.</span></li>
-          <li><i>📦</i><span>Боксы с вещами для профиля.</span></li>
-          <li><i>🛒</i><span>Рынок: обмен вещами за монеты 🪙 с другими пользователями.</span></li>
-          <li><i>🏆</i><span>Таблица лидеров, где видно оформление каждого.</span></li>
-          <li><i>✨</i><span>Все команды бота в одном списке с поиском.</span></li>
+          <li><i><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 20.5c1.6-4 4.7-5.8 8.2-5.8s6.6 1.8 8.2 5.8z"/></g></svg></i><span>Профиль: баннер, цветной ник, рамка, питомец и титул. До двух значков.</span></li>
+          <li><i><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.3l9 4.5"/></g></svg></i><span>Боксы с вещами для профиля.</span></li>
+          <li><i><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 7h14l-2.3 7.5H7.7z"/><path d="M3 4h2.5l2.2 10.5"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></g></svg></i><span>Рынок: обмен вещами за монеты с другими пользователями.</span></li>
+          <li><i><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M7 3.5h10v5.5a5 5 0 0 1-10 0z"/><path d="M8.5 20.5h7l-1-3.5h-5z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11M12 14v3"/></g></svg></i><span>Таблица лидеров, где видно оформление каждого.</span></li>
+          <li><i><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M10 2.5l1.8 4.9 4.9 1.8-4.9 1.8L10 15.9l-1.8-4.9L3.3 9.2l4.9-1.8z"/><path d="M18 13.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></g></svg></i><span>Все команды бота в одном списке с поиском.</span></li>
         </ul>
       </div>
       <div class="phone" aria-hidden="true">
@@ -287,15 +322,15 @@ footer a{color:var(--mute)}
             <div class="banner"><div class="ava"></div></div>
             <div class="nick">Nova</div>
             <div class="ttl">Хранитель затмения</div>
-            <div class="badges"><span>💎 Eclipse +</span><span class="v">Tester</span></div>
+            <div class="badges"><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg> Eclipse +</span><span class="v">Tester</span></div>
           </div>
           <div class="tiles">
-            <div><b class="num">1 240 🪙</b>монеты</div>
+            <div><b class="num">1 240</b>монеты</div>
             <div><b class="num">ур. 14</b>уровень</div>
-            <div><b>🐈‍⬛</b>питомец</div>
-            <div><b>🖼</b>рамка</div>
+            <div><b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 12c-3 0-5.5 3-5.5 5.5 0 2 1.5 3 3 3 1 0 1.6-.6 2.5-.6s1.5.6 2.5.6c1.5 0 3-1 3-3C17.5 15 15 12 12 12z"/><ellipse cx="6" cy="9.5" rx="1.8" ry="2.3"/><ellipse cx="9.5" cy="5.5" rx="1.8" ry="2.3"/><ellipse cx="14.5" cy="5.5" rx="1.8" ry="2.3"/><ellipse cx="18" cy="9.5" rx="1.8" ry="2.3"/></g></svg></b>питомец</div>
+            <div><b><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.8" fill="#fff" stroke="none"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></g></svg></b>рамка</div>
           </div>
-          <div class="tabbar"><span>💎</span><span class="on">👤</span><span>📦</span><span>✨</span><span>🌘</span></div>
+          <div class="tabbar"><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg></span><span class="on"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 20.5c1.6-4 4.7-5.8 8.2-5.8s6.6 1.8 8.2 5.8z"/></g></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.3l9 4.5"/></g></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M10 2.5l1.8 4.9 4.9 1.8-4.9 1.8L10 15.9l-1.8-4.9L3.3 9.2l4.9-1.8z"/><path d="M18 13.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></g></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 3.8 6.6 6.6 0 0 0 20 14.5z"/><circle cx="17.5" cy="5" r=".8" fill="currentColor" stroke="none"/><circle cx="20.5" cy="8.5" r=".6" fill="currentColor" stroke="none"/></g></svg></span></div>
         </div>
       </div>
     </div>
@@ -312,29 +347,29 @@ footer a{color:var(--mute)}
         <ul>
           <li><span>Пробный период</span><b>5 дней</b></li>
           <li><span>С Telegram Premium</span><b>бесплатно</b></li>
-          <li><span>На 2 недели</span><b class="num">10 ⭐</b></li>
+          <li><span>На 2 недели</span><b class="num">10 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
         </ul>
         <a class="btn ghost" href="https://t.me/Eclipse_nova_bot">Начать бесплатно</a>
       </div>
       <div class="plan gold">
-        <h3>💎 Eclipse +</h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg> Eclipse +</h3>
         <div class="from">Архив, автоответы по словам, отложенная отправка</div>
         <ul>
-          <li><span>Неделя</span><b class="num">15 ⭐</b></li>
-          <li><span>Месяц</span><b class="num">50 ⭐</b></li>
-          <li><span>Год</span><b class="num">125 ⭐</b></li>
-          <li><span>Навсегда</span><b class="num">250 ⭐</b></li>
+          <li><span>Неделя</span><b class="num">15 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
+          <li><span>Месяц</span><b class="num">50 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
+          <li><span>Год</span><b class="num">125 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
+          <li><span>Навсегда</span><b class="num">250 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
         </ul>
         <a class="btn" href="https://t.me/Eclipse_nova_bot?start=vip">Выбрать Eclipse +</a>
       </div>
       <div class="plan max">
-        <h3>🌟 Eclipse max</h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/><path d="M19.5 2.5v3M18 4h3"/></g></svg> Eclipse max</h3>
         <div class="from">Всё из Eclipse + и ещё больше</div>
         <ul>
-          <li><span>Неделя</span><b class="num">25 ⭐</b></li>
-          <li><span>Месяц</span><b class="num">75 ⭐</b></li>
-          <li><span>Год</span><b class="num">200 ⭐</b></li>
-          <li><span>Навсегда</span><b class="num">425 ⭐</b></li>
+          <li><span>Неделя</span><b class="num">25 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
+          <li><span>Месяц</span><b class="num">75 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
+          <li><span>Год</span><b class="num">200 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
+          <li><span>Навсегда</span><b class="num">425 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></b></li>
         </ul>
         <a class="btn" href="https://t.me/Eclipse_nova_bot?start=vip">Выбрать Eclipse max</a>
       </div>
@@ -344,17 +379,17 @@ footer a{color:var(--mute)}
       <table>
         <thead><tr><th scope="col">Возможность</th><th scope="col">Обычный</th><th scope="col" class="g">Eclipse +</th><th scope="col" class="v">Eclipse max</th></tr></thead>
         <tbody>
-          <tr><td>Удалённые и изменённые</td><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Мут и автоответчик</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Удалённые и изменённые</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><td>Мут и автоответчик</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
           <tr><td>Хранение сообщений</td><td class="num">7 дн.</td><td class="num">30 дн.</td><td class="num">30 дн.</td></tr>
           <tr><td>Шаблоны и напоминания</td><td class="num">50</td><td class="num">90</td><td class="num">90</td></tr>
-          <tr><td>Автоответы по словам</td><td>–</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Отложенная отправка</td><td>–</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Архив удалённых</td><td>–</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Анализ и экспорт чата</td><td>–</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Темы меню</td><td>–</td><td class="num">6</td><td class="num">10</td></tr>
-          <tr><td>Секреты и капсулы</td><td>–</td><td>–</td><td>✓</td></tr>
-          <tr><td>Голосования и таймеры</td><td>–</td><td>–</td><td>✓</td></tr>
+          <tr><td>Автоответы по словам</td><td class="n">—</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><td>Отложенная отправка</td><td class="n">—</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><td>Архив удалённых</td><td class="n">—</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><td>Анализ и экспорт чата</td><td class="n">—</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><td>Темы меню</td><td class="n">—</td><td class="num">6</td><td class="num">10</td></tr>
+          <tr><td>Секреты и капсулы</td><td class="n">—</td><td class="n">—</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><td>Голосования и таймеры</td><td class="n">—</td><td class="n">—</td><td class="y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
           <tr><td>Игры вдвоём</td><td class="num">2</td><td class="num">3</td><td class="num">6</td></tr>
         </tbody>
       </table>
@@ -364,21 +399,21 @@ footer a{color:var(--mute)}
   <section>
     <div class="duo">
       <div class="card">
-        <div class="ic">🤝</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5z"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.5 14.6c2 .6 3.3 2.2 4 4.9"/></g></svg></div>
         <h3>Зовите друзей</h3>
         <p>За каждого друга: 3 дня доступа или 1 день Eclipse +. До 10 бонусов за 30 дней. Ссылка в боте.</p>
       </div>
       <div class="card">
-        <div class="ic">📣</div>
+        <div class="tile"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M4 10v4h3l8.5 4.5v-13L7 10z"/><path d="M7 14l1.5 5h2.5l-1-4.5M18.5 9.5a3.5 3.5 0 0 1 0 5"/></g></svg></div>
         <h3>Подпишитесь на канал</h3>
-        <p>Новости и обновления в <a href="https://t.me/EclipseNovaBott">@EclipseNovaBott</a>. За подписку один раз 300 монет 🪙.</p>
+        <p>Новости и обновления в <a href="https://t.me/EclipseNovaBott">@EclipseNovaBott</a>. За подписку один раз 300 монет.</p>
       </div>
     </div>
     <div class="card season" style="margin-top:12px">
       <div class="snow"></div>
-      <div class="ic">❄</div>
+      <div class="tile ice"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="M9.3 4 12 6.3 14.7 4M9.3 20 12 17.7l2.7 2.3M4.2 10.3l3.3-.9-.9-3.3M19.8 13.7l-3.3.9.9 3.3M4.2 13.7l3.3.9-.9 3.3M19.8 10.3l-3.3-.9.9-3.3"/></g></svg></div>
       <h3>Новогодний сезон до 7 января</h3>
-      <p style="color:#a9b8d6">Адвент-ёлка на 31 день, снежинки ❄, новогодний бокс, магазин дня и топ по снежинкам с призами. Баннеры, ники и рамки сезона остаются навсегда.</p>
+      <p style="color:#a9b8d6">Адвент-ёлка на 31 день, снежинки, новогодний бокс, магазин дня и топ по снежинкам с призами. Баннеры, ники и рамки сезона остаются навсегда.</p>
     </div>
   </section>
 
@@ -386,11 +421,11 @@ footer a{color:var(--mute)}
     <div class="kicker">Вопросы</div>
     <h2>Частые вопросы</h2>
     <div class="faq">
-      <details><summary>Сколько стоит обычный доступ?</summary><p>Пока у вас действует Telegram Premium, обычный доступ бесплатный. Без него: 5 дней пробно, дальше 10 ⭐ за 2 недели.</p></details>
+      <details><summary>Сколько стоит обычный доступ?</summary><p>Пока у вас действует Telegram Premium, обычный доступ бесплатный. Без него: 5 дней пробно, дальше 10 звёзд за 2 недели.</p></details>
       <details><summary>Бот видит удалённые сообщения во всех чатах?</summary><p>Только в личных чатах, где подключён бот через Telegram Business. Группы и каналы не затрагиваются.</p></details>
       <details><summary>Как оплатить подписку?</summary><p>Звёздами Telegram прямо в боте или в мини-приложении. Оплата разовая, ничего не списывается автоматически.</p></details>
-      <details><summary>Можно удалить свои данные?</summary><p>Да. В главном меню «👑 Управление» → «Стереть мои данные». Личные данные в базе хранятся зашифрованными.</p></details>
-      <details><summary>Что такое монеты 🪙?</summary><p>Внутренняя валюта бота. Их можно получить за активность и тратить в мини-приложении. Передать монеты можно только через рынок, продавать их за деньги запрещено.</p></details>
+      <details><summary>Можно удалить свои данные?</summary><p>Да. В главном меню «Управление» → «Стереть мои данные». Личные данные в базе хранятся зашифрованными.</p></details>
+      <details><summary>Что такое монеты?</summary><p>Внутренняя валюта бота. Их можно получить за активность и тратить в мини-приложении. Передать монеты можно только через рынок, продавать их за деньги запрещено.</p></details>
     </div>
   </section>
 
