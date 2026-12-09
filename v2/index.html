@@ -75,7 +75,8 @@ header .btn{min-height:42px;padding:8px 18px;font-size:15px;border-radius:14px}
 @keyframes drop{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @media (max-width:760px){
   .hero{align-items:flex-end}
-  .hero-bg{background-position:72% 30%;background-size:auto 72%;background-color:var(--bg)}
+  .hero-bg{background-position:70% 0;background-size:170% auto;background-color:var(--bg)}
+  .hero .wrap{padding-top:78vw}
   .hero::before{background:linear-gradient(0deg,var(--bg) 42%,#07080dcc 58%,transparent 80%)}
   .scroll{display:none}
 }
@@ -200,9 +201,26 @@ footer .links{display:flex;gap:22px}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-bg,.scroll::after{animation:none}}
 
+
+/* подключение как в боте */
+.how{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-top:40px}
+.vphone{width:100%;aspect-ratio:9/16;border-radius:36px;padding:9px;background:#05060a;border:1px solid #2c3045;box-shadow:0 30px 90px #000c,0 0 0 5px #10121b,0 0 80px #ffc46b1f}
+.vphone video{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;background:#0a0b12}
+.steps6{list-style:none;padding:0;display:grid;gap:10px}
+.steps6 li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 18px;border-radius:18px;background:linear-gradient(180deg,#13151f,#0d0e16);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff0d;transition:border-color .25s,transform .25s}
+.steps6 li:hover{border-color:var(--line2);transform:translateX(4px)}
+.steps6 .n{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;font-weight:800;background:linear-gradient(180deg,#ffd08a,var(--ember));color:#2a1200;box-shadow:0 6px 20px #ff8a4c40}
+.steps6 b{color:var(--text)}
+.steps6 div{color:var(--mute)}
+.steps6 code{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--lil);padding:2px 7px;border-radius:7px;background:#ffffff0a;border:1px solid var(--line)}
+.steps6 li.note{display:block;font-size:14px;color:var(--dim);background:none;border-style:dashed}
+@media (max-width:860px){.how{grid-template-columns:1fr}.vphone{max-width:260px;justify-self:center}}
+
+/* живое затмение */
+#corona{position:absolute;pointer-events:none;mix-blend-mode:screen}
 /* ── анимации ── */
-.hero-bg{animation:drift 40s ease-in-out infinite alternate}
-@keyframes drift{0%{transform:scale(1.04) translate(0,0) rotate(0)}50%{transform:scale(1.09) translate(-1.2%,.8%) rotate(.6deg)}100%{transform:scale(1.06) translate(.8%,-.6%) rotate(-.4deg)}}
+.hero-bg{animation:drift 60s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1.02)}100%{transform:scale(1.07)}}
 .glow{position:absolute;z-index:-1;left:72%;top:46%;width:46vmin;height:46vmin;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,#ffb35c55 0,#ff8a4c22 40%,transparent 70%);mix-blend-mode:screen;animation:pulse 6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
@@ -291,12 +309,11 @@ footer .links{display:flex;gap:22px}
 
 <main id="top">
   <div class="hero">
-    <div class="hero-bg" role="img" aria-label="Солнечное затмение"></div>
-    <div class="glow" aria-hidden="true"></div>
-    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="hero-bg" role="img" aria-label="Солнечное затмение"><canvas id="corona" aria-hidden="true"></canvas></div>
+        <canvas id="stars" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-in">
-        <span class="eyebrow"><i></i>Telegram Business бот</span>
+        <span class="eyebrow"><i></i>Telegram Assistant Bot</span>
         <h1>Ничего не пропадёт <span class="grad">из ваших чатов</span></h1>
         <p class="lead">Eclipse nova ловит удалённые и изменённые сообщения собеседников, отвечает за вас, пока вы заняты, и добавляет в личные чаты сотни команд.</p>
         <div class="acts">
@@ -375,13 +392,21 @@ footer .links{display:flex;gap:22px}
     <section id="how">
       <div class="rv">
         <div class="kicker"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M7 8.5h10v3a5 5 0 0 1-10 0z"/><path d="M9.5 8.5V3.5M14.5 8.5V3.5M12 16.5v5"/></g></svg>Подключение</div>
-        <h2>Работает через минуту</h2>
+        <h2>Как подключить бота</h2>
+        <p class="lead" style="margin-top:14px">Сначала нажмите «Старт» в <a href="https://t.me/Eclipse_nova_bot">@Eclipse_nova_bot</a> и примите условия. Дальше 6 простых шагов.</p>
       </div>
-      <ol class="steps">
-        <li class="rv"><div class="n">1</div><h3>Откройте бота</h3><p>Перейдите в <a href="https://t.me/Eclipse_nova_bot">@Eclipse_nova_bot</a> и нажмите «Старт».</p></li>
-        <li class="rv"><div class="n">2</div><h3>Добавьте в Business</h3><p>Настройки Telegram, затем Telegram Business, Чат-боты, выберите Eclipse nova.</p></li>
-        <li class="rv"><div class="n">3</div><h3>Готово</h3><p>Бот начнёт ловить удалённые и изменённые сообщения. Настройки в «Управление».</p></li>
-      </ol>
+      <div class="how">
+        <div class="vphone rv"><video src="connect.mp4" muted loop playsinline preload="metadata" poster="img/connect.jpg" aria-label="Видео: как подключить бота"></video></div>
+        <ol class="steps6">
+          <li class="rv"><span class="n">1</span><div>Откройте <b>Настройки</b> Telegram</div></li>
+          <li class="rv"><span class="n">2</span><div>Нажмите <b>Изменить</b> справа вверху</div></li>
+          <li class="rv"><span class="n">3</span><div>Откройте <b>Автоматизация чатов</b></div></li>
+          <li class="rv"><span class="n">4</span><div>Впишите <code>@Eclipse_nova_bot</code> и нажмите <b>Добавить</b></div></li>
+          <li class="rv"><span class="n">5</span><div>Выберите чаты и включите <b>Отвечать на сообщения</b>: без этого не работают команды и автоответчик. Для .mute и .clean включите ещё удаление сообщений</div></li>
+          <li class="rv"><span class="n">6</span><div>Бот пришлёт «Бот подключён». Напишите в личном чате <code>.ping</code>, и сообщение станет ответом «Понг!»</div></li>
+          <li class="rv note">Нет такого пункта? Обновите Telegram. В старых версиях: Настройки → Telegram для бизнеса → Чат-боты. Отключить бота можно там же.</li>
+        </ol>
+      </div>
     </section>
 
     <section id="app">
@@ -548,7 +573,7 @@ footer .links{display:flex;gap:22px}
   f(); addEventListener("scroll", f, { passive: true });
 
   // ступенчатое появление в сетках
-  document.querySelectorAll(".bento,.steps,.plans,.trio,.bul").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--d", (i * 0.08) + "s")));
+  document.querySelectorAll(".bento,.steps6,.plans,.trio,.bul").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--d", (i * 0.08) + "s")));
   // мерцающие звёзды
   const cv = document.getElementById("stars"), rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (cv && cv.getContext) {
@@ -561,6 +586,56 @@ footer .links{display:flex;gap:22px}
       if (!rm) requestAnimationFrame(draw); };
     requestAnimationFrame(draw);
   }
+
+  // живая корона: лучи вращаются, рядом вспыхивают протуберанцы
+  const co = document.getElementById("corona"), hb = document.querySelector(".hero-bg");
+  if (co && co.getContext) {
+    const g = co.getContext("2d"); let C = { x: 0, y: 0, r: 100 }, dpr = Math.min(devicePixelRatio || 1, 2);
+    const IW = 1536, IH = 1024, EX = 1091, EY = 478, ER = 179;
+    const place = () => { const W = hb.clientWidth, H = hb.clientHeight, mob = innerWidth <= 760;
+      const k = mob ? 1.7 * W / IW : Math.max(W / IW, H / IH), px = .7, py = mob ? 0 : .5;
+      const ox = (W - IW * k) * px, oy = (H - IH * k) * py; C = { x: ox + EX * k, y: oy + EY * k, r: ER * k };
+      const S = C.r * 5.2; co.style.left = (C.x - S / 2) + "px"; co.style.top = (C.y - S / 2) + "px"; co.style.width = co.style.height = S + "px";
+      co.width = co.height = Math.round(S * dpr); };
+    place(); addEventListener("resize", place);
+    const R = Array.from({ length: 150 }, (_, i) => ({ a: i / 150 * 6.283 + Math.random() * .05, l: .25 + Math.random() * .9, w: Math.random() * 1.4 + .4, o: Math.random() * .5 + .15, p: Math.random() * 6.28 }));
+    const F = []; let last = 0, vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(hb);
+    const frame = t => {
+      if (vis) {
+        const S = co.width, c = S / 2, r = C.r * dpr * 1.01, rot = t / 1000 * .06;
+        g.clearRect(0, 0, S, S); g.globalCompositeOperation = "lighter";
+        // мягкое пульсирующее сияние
+        const pul = .8 + .2 * Math.sin(t / 900);
+        const hg = g.createRadialGradient(c, c, r * .98, c, c, r * 2.3);
+        hg.addColorStop(0, `rgba(255,190,110,${.45 * pul})`); hg.addColorStop(.25, `rgba(255,138,76,${.18 * pul})`); hg.addColorStop(1, "rgba(255,138,76,0)");
+        g.fillStyle = hg; g.beginPath(); g.arc(c, c, r * 2.3, 0, 6.283); g.fill();
+        // вращающиеся лучи
+        g.lineCap = "round";
+        for (const z of R) { const a = z.a + rot, fl = .6 + .4 * Math.sin(t / 700 + z.p), L = r * (1 + z.l * fl);
+          const gr = g.createLinearGradient(c + Math.cos(a) * r, c + Math.sin(a) * r, c + Math.cos(a) * L, c + Math.sin(a) * L);
+          gr.addColorStop(0, `rgba(255,214,150,${z.o * fl})`); gr.addColorStop(1, "rgba(255,150,80,0)");
+          g.strokeStyle = gr; g.lineWidth = z.w * dpr; g.beginPath(); g.moveTo(c + Math.cos(a) * r, c + Math.sin(a) * r); g.lineTo(c + Math.cos(a) * L, c + Math.sin(a) * L); g.stroke(); }
+        // вспышки
+        if (t - last > 450 + Math.random() * 700) { last = t; F.push({ a: Math.random() * 6.283, t0: t, d: 900 + Math.random() * 900, s: .5 + Math.random() * .9, v: Math.random() < .25 }); }
+        for (let i = F.length - 1; i >= 0; i--) { const f = F[i], k = (t - f.t0) / f.d; if (k >= 1) { F.splice(i, 1); continue; }
+          const e = Math.sin(k * Math.PI), a = f.a + rot, L = r * (1 + f.s * (.3 + k)), sp = .09 * f.s;
+          const col = f.v ? "205,184,255" : "255,226,170";
+          for (let j = -2; j <= 2; j++) { const aa = a + j * sp * .25, ll = L * (1 - Math.abs(j) * .12);
+            const gr = g.createLinearGradient(c + Math.cos(aa) * r, c + Math.sin(aa) * r, c + Math.cos(aa) * ll, c + Math.sin(aa) * ll);
+            gr.addColorStop(0, `rgba(${col},${.9 * e})`); gr.addColorStop(1, `rgba(${col},0)`);
+            g.strokeStyle = gr; g.lineWidth = (2.6 - Math.abs(j) * .6) * dpr; g.beginPath(); g.moveTo(c + Math.cos(aa) * r, c + Math.sin(aa) * r); g.lineTo(c + Math.cos(aa) * ll, c + Math.sin(aa) * ll); g.stroke(); }
+          const bx = c + Math.cos(a) * r, by = c + Math.sin(a) * r, bg = g.createRadialGradient(bx, by, 0, bx, by, r * .35 * f.s);
+          bg.addColorStop(0, `rgba(${col},${.7 * e})`); bg.addColorStop(1, `rgba(${col},0)`); g.fillStyle = bg; g.beginPath(); g.arc(bx, by, r * .35 * f.s, 0, 6.283); g.fill(); }
+        // яркий край диска (внутри диска ничего не светится)
+        g.globalCompositeOperation = "source-over"; g.fillStyle = "#000"; g.beginPath(); g.arc(c, c, r * .995, 0, 6.283); g.fill(); g.strokeStyle = `rgba(255,240,210,${.55 + .25 * Math.sin(t / 600)})`; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(c, c, r, 0, 6.283); g.stroke();
+      }
+      if (!rm) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  // видео подключения: играет, когда видно
+  const vid = document.querySelector(".vphone video");
+  if (vid) new IntersectionObserver(e => { e[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: .3 }).observe(vid);
   // счётчик
   const num = document.querySelector(".stats b");
   if (num && !rm) { let done = false; new IntersectionObserver(e => { if (e[0].isIntersecting && !done) { done = true; const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1200); num.textContent = "~" + Math.round(285 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }).observe(num); }
