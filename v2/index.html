@@ -283,6 +283,11 @@ footer .links{display:flex;gap:22px}
 @keyframes tab3{0%{opacity:.45}66.6%{opacity:1;color:var(--sun)}}
 
 @media (prefers-reduced-motion:reduce){.hero-bg,.glow,.grad,.steps .n,.art img,.plans-head img,.phone,.slides,.box .ic,.tb span{animation:none}.hero-in>*{opacity:1;transform:none;animation:none}}
+
+/* белые кнопки */
+.btn:not(.ghost){background:linear-gradient(180deg,#ffffff,#e9eaf3);color:#0b0c14;box-shadow:0 10px 30px #ffffff22,inset 0 -1px 0 #0000001a}
+.btn:not(.ghost):hover{box-shadow:0 0 0 4px #ffffff1f,0 16px 44px #ffffff33,inset 0 -1px 0 #0000001a}
+.btn:not(.ghost)::after{background:linear-gradient(100deg,transparent,#ffc46b55,transparent)}
 </style>
 </head>
 <body>
