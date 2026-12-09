@@ -75,9 +75,9 @@ header .btn{min-height:42px;padding:8px 18px;font-size:15px;border-radius:14px}
 @keyframes drop{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @media (max-width:760px){
   .hero{align-items:flex-end}
-  .hero-bg{background-position:70% 0;background-size:170% auto;background-color:var(--bg)}
-  .hero .wrap{padding-top:78vw}
-  .hero::before{background:linear-gradient(0deg,var(--bg) 42%,#07080dcc 58%,transparent 80%)}
+  .hero-bg{background-position:70% 60px;background-size:170% auto;background-color:var(--bg);transform-origin:71.75% calc(52.9vw + 60px)}
+  .hero .wrap{padding-top:calc(84vw + 60px)}
+  .hero::before{background:linear-gradient(180deg,transparent calc(80vw + 60px),#07080dcc calc(98vw + 60px),var(--bg) calc(112vw + 60px))}
   .scroll{display:none}
 }
 
@@ -221,6 +221,7 @@ footer .links{display:flex;gap:22px}
 @keyframes drift{0%{transform:scale(1.04) translate(0,0) rotate(0)}50%{transform:scale(1.09) translate(-1.2%,.8%) rotate(.6deg)}100%{transform:scale(1.06) translate(.8%,-.6%) rotate(-.4deg)}}
 .glow{position:absolute;z-index:-1;left:72%;top:46%;width:46vmin;height:46vmin;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,#ffb35c55 0,#ff8a4c22 40%,transparent 70%);mix-blend-mode:screen;animation:pulse 6s ease-in-out infinite}
+@media (max-width:760px){.glow{left:71.75%;top:calc(52.9vw + 60px);width:62vw;height:62vw}}
 @keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
 #stars{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .hero-in>*{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
