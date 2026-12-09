@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сравнить тарифы · Eclipse nova</title>
+<meta name="description" content="Eclipse nova: Telegram Business бот. Ловит удалённые и изменённые сообщения, автоответчик, около 285 команд и мини-приложение.">
+<meta name="theme-color" content="#07080d">
+<meta property="og:title" content="Eclipse nova">
+<meta property="og:description" content="Telegram-бот, который ловит удалённые и изменённые сообщения.">
+<meta property="og:image" content="img/hero.jpg">
+<style>
+:root{
+  --bg:#07080d; --panel:#10121b; --line:#ffffff14; --line2:#ffffff24;
+  --text:#f1f2fa; --mute:#a2a8c4; --dim:#6c7290;
+  --sun:#ffc46b; --ember:#ff8a4c; --moon:#c9d4ff; --vio:#cdb8ff; --vio2:#8b6cf0; --ok:#7fe0b0; --lil:#E9E4FF;
+  --r:22px; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{color:var(--text);font:16px/1.6 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.ic{display:inline-block;vertical-align:-.2em;flex:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(42px,7vw,84px);line-height:.98;letter-spacing:-.04em;font-weight:820;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:750;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.lead{color:var(--mute);font-size:clamp(17px,1.9vw,20px)}
+.num{font-variant-numeric:tabular-nums}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--sun) 55%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;font-size:13px;font-weight:650;color:var(--lil);
+  background:#ffffff0a;border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--sun);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.kicker .ic{width:16px;height:16px}
+section{padding:120px 0 0}
+
+/* кнопки */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 26px;border-radius:18px;font-weight:750;font-size:17px;text-decoration:none;
+  background:linear-gradient(180deg,#ffd08a,var(--ember));color:#2a1200;box-shadow:0 10px 30px #ff8a4c40,inset 0 1px 0 #ffffff80;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px #ff8a4c55,inset 0 1px 0 #ffffff80}
+.btn .ic{width:20px;height:20px}
+.btn.ghost{background:#ffffff0d;color:var(--text);box-shadow:inset 0 1px 0 #ffffff14;border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.ghost:hover{background:#ffffff16}
+.btn.vio{background:linear-gradient(180deg,#d6c8ff,var(--vio2));color:#150a33;box-shadow:0 10px 30px #8b6cf044,inset 0 1px 0 #ffffff80}
+
+/* шапка */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:#07080dd0;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+nav a{color:var(--mute);text-decoration:none;transition:color .2s}nav a:hover{color:var(--text)}
+header .btn{min-height:42px;padding:8px 18px;font-size:15px;border-radius:14px}
+@media (max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+
+/* первый экран */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url(img/hero.jpg) 70% 50%/cover no-repeat;animation:breathe 18s ease-in-out infinite alternate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 8%,#07080dcc 38%,#07080d22 70%),linear-gradient(0deg,var(--bg) 0,transparent 30%)}
+@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.hero .wrap{width:100%;padding-top:100px;padding-bottom:80px}
+.hero-in{max-width:620px}
+.hero h1{margin-top:22px}
+.hero .lead{margin-top:22px;max-width:520px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:var(--mute);font-size:14px}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust .ic{width:17px;height:17px;color:var(--ok)}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:40px;border-radius:14px;border:1.5px solid var(--line2)}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--lil);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (max-width:760px){
+  .hero{align-items:flex-end}
+  .hero-bg{background-position:70% 0;background-size:170% auto;background-color:var(--bg)}
+  .hero .wrap{padding-top:78vw}
+  .hero::before{background:linear-gradient(0deg,var(--bg) 42%,#07080dcc 58%,transparent 80%)}
+  .scroll{display:none}
+}
+
+/* цифры */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#12141f,#0c0d15);overflow:hidden;margin-top:-40px;position:relative;z-index:2}
+.stats div{padding:26px 24px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stats span{color:var(--mute);font-size:14px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr;margin-top:0}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* блок с картинкой */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.split.rev{grid-template-columns:.95fr 1.05fr}
+.split.rev .art{order:-1}
+.art{position:relative;--py:0px;border-radius:32px;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line);box-shadow:0 40px 120px #000c}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.art:hover img{transform:scale(1.04)}
+.art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff1a,inset 0 0 80px #07080d}
+.split .lead{margin-top:18px}
+.bul{list-style:none;padding:0;margin-top:28px;display:grid;gap:4px}
+.bul li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.bul li:last-child{border-bottom:1px solid var(--line)}
+.bul i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:radial-gradient(120% 120% at 30% 0,#2a2540,#141623 70%);border:1px solid var(--line2);color:var(--lil);box-shadow:inset 0 1px 0 #ffffff12}
+.bul i .ic{width:20px;height:20px}
+.bul b{font-weight:700}
+.bul span{color:var(--mute)}
+@media (max-width:860px){.split,.split.rev{grid-template-columns:1fr;gap:32px}.split.rev .art{order:0}.art{aspect-ratio:4/3}.art.has-phone{aspect-ratio:1/1}}
+@media (max-width:520px){.phone .scr .sl{zoom:.78}.phone .tb{zoom:.85}}
+
+/* возможности: сетка */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px}
+.cell{position:relative;grid-column:span 2;padding:26px;border-radius:var(--r);background:linear-gradient(180deg,#13151f,#0d0e16);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff0d;overflow:hidden;transition:border-color .25s,transform .25s}
+.cell:hover{border-color:var(--line2);transform:translateY(-3px)}
+.cell::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(400px 160px at var(--mx,50%) 0,#ffc46b55,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.cell:hover::before{opacity:1}
+.cell.w3{grid-column:span 3}
+.cell .t{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;color:var(--lil);
+  background:radial-gradient(120% 120% at 30% 0,#2c2742,#141623 70%);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #ffffff14,0 8px 24px #0008}
+.cell .t .ic{width:24px;height:24px}
+.cell .t.gold{color:var(--sun);background:radial-gradient(120% 120% at 30% 0,#3d2c17,#19140f 70%);border-color:#6b523066}
+.cell p{color:var(--mute);margin-top:8px;font-size:15px}
+.tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;vertical-align:3px}
+.tag.free{background:#7fe0b01a;color:var(--ok);border:1px solid #7fe0b033}
+.tag.vip{background:#ffc46b1a;color:var(--sun);border:1px solid #ffc46b33}
+.cmds{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.cmds code{font:600 13.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:8px 11px;border-radius:10px;background:#ffffff08;border:1px solid var(--line);color:var(--lil)}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.cell,.cell.w3{grid-column:span 1}}
+@media (max-width:600px){.bento{grid-template-columns:1fr}}
+
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;padding:0;list-style:none;position:relative}
+.steps li{position:relative;padding:28px;border-radius:var(--r);background:linear-gradient(180deg,#13151f,#0d0e16);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff0d}
+.steps .n{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;margin-bottom:18px;font-weight:800;background:linear-gradient(180deg,#ffd08a,var(--ember));color:#2a1200;box-shadow:0 6px 20px #ff8a4c40}
+.steps p{color:var(--mute);font-size:15px;margin-top:8px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* тарифы */
+.plans-head{position:relative;--py:0px;border-radius:32px;overflow:hidden;margin-top:40px;aspect-ratio:3/1;border:1px solid var(--line)}
+.plans-head img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.plans-head::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 60%)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-70px;position:relative;z-index:2;padding:0 14px}
+.plan{display:flex;flex-direction:column;padding:28px;border-radius:26px;background:#10121bee;border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffffff10,0 30px 80px #0009}
+.plan h3{display:flex;align-items:center;gap:10px;font-size:23px}
+.plan h3 .ic{width:24px;height:24px}
+.plan .sub{color:var(--mute);font-size:14px;margin-top:6px;min-height:44px}
+.plan ul{list-style:none;padding:0;margin:20px 0 24px}
+.plan li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.plan li b{display:inline-flex;align-items:center;gap:6px;font-weight:750;font-size:17px}
+.plan li b .ic{width:15px;height:15px;color:var(--sun)}
+.plan .btn{margin-top:auto;width:100%;min-height:50px;font-size:16px}
+.plan.gold{border-color:#ffc46b55;background:linear-gradient(180deg,#221a12ee,#10121bee 55%)}
+.plan.gold h3{color:var(--sun)}
+.plan.max{border-color:#a78bfa55;background:linear-gradient(180deg,#1d1733ee,#10121bee 55%)}
+.plan.max h3{color:var(--vio)}
+.plan.max li b .ic{color:var(--vio)}
+.plan .pop{align-self:flex-start;margin-bottom:14px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:750;background:var(--sun);color:#2a1200}
+@media (max-width:900px){.plans{grid-template-columns:1fr;margin-top:-30px;padding:0}.plans-head{aspect-ratio:16/9}.plan .sub{min-height:0}}
+
+.tbl{overflow-x:auto;margin-top:16px;padding:8px 22px 12px;border-radius:26px;background:linear-gradient(180deg,#13151f,#0d0e16);border:1px solid var(--line)}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+th,td{padding:13px 8px;border-bottom:1px solid var(--line);text-align:center}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:650;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+th.g{color:var(--sun)}th.v{color:var(--vio)}
+td.y{color:var(--ok)}td.y .ic{width:19px;height:19px}
+td.n{color:#3d4258}
+
+/* друзья, канал, сезон */
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:40px}
+.trio .cell{grid-column:auto}
+.cell.ice{background:linear-gradient(160deg,#101a2e,#0b0f1c 70%);border-color:#2a3a5a}
+.cell.ice .t{color:#bfe0ff;background:radial-gradient(120% 120% at 30% 0,#1c2d48,#0f1626 70%);border-color:#2a3a5a}
+@media (max-width:900px){.trio{grid-template-columns:1fr}}
+
+/* вопросы */
+.faq{margin-top:36px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:30px;height:30px;border-radius:10px;border:1px solid var(--line2);
+  background:linear-gradient(var(--lil),var(--lil)) center/12px 1.6px no-repeat,linear-gradient(var(--lil),var(--lil)) center/1.6px 12px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 22px;max-width:760px}
+
+/* финал */
+.final{position:relative;margin-top:120px;border-radius:36px;overflow:hidden;padding:clamp(48px,8vw,96px) 24px;text-align:center;border:1px solid var(--line);isolation:isolate}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/bg_nebula.jpg) center/cover}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 50% 0,#ffc46b22,transparent 70%),linear-gradient(0deg,#07080daa,#07080d55)}
+.final .lead{margin:16px auto 0;max-width:540px}
+.final .acts{justify-content:center}
+footer{padding:56px 0 64px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--text)}
+footer .links{display:flex;gap:22px}
+
+/* появление при прокрутке */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-bg,.scroll::after{animation:none}}
+
+
+/* подключение как в боте */
+.how{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-top:40px}
+.vphone{width:100%;aspect-ratio:9/16;border-radius:36px;padding:9px;background:#05060a;border:1px solid #2c3045;box-shadow:0 30px 90px #000c,0 0 0 5px #10121b,0 0 80px #ffc46b1f}
+.vphone video{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;background:#0a0b12}
+.steps6{list-style:none;padding:0;display:grid;gap:10px}
+.steps6 li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 18px;border-radius:18px;background:linear-gradient(180deg,#13151f,#0d0e16);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff0d;transition:border-color .25s,transform .25s}
+.steps6 li:hover{border-color:var(--line2);transform:translateX(4px)}
+.steps6 .n{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;font-weight:800;background:linear-gradient(180deg,#ffd08a,var(--ember));color:#2a1200;box-shadow:0 6px 20px #ff8a4c40}
+.steps6 b{color:var(--text)}
+.steps6 div{color:var(--mute)}
+.steps6 code{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--lil);padding:2px 7px;border-radius:7px;background:#ffffff0a;border:1px solid var(--line)}
+.steps6 li.note{display:block;font-size:14px;color:var(--dim);background:none;border-style:dashed}
+@media (max-width:860px){.how{grid-template-columns:1fr}.vphone{max-width:260px;justify-self:center}}
+
+/* ── анимации ── */
+.hero-bg{animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1.04) translate(0,0) rotate(0)}50%{transform:scale(1.09) translate(-1.2%,.8%) rotate(.6deg)}100%{transform:scale(1.06) translate(.8%,-.6%) rotate(-.4deg)}}
+.glow{position:absolute;z-index:-1;left:72%;top:46%;width:46vmin;height:46vmin;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#ffb35c55 0,#ff8a4c22 40%,transparent 70%);mix-blend-mode:screen;animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+#stars{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hero-in>*{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}.hero-in>*:nth-child(4){animation-delay:.36s}.hero-in>*:nth-child(5){animation-delay:.48s}
+@keyframes up{to{opacity:1;transform:none}}
+.grad{background-size:200% 100%;animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.rv{transition-delay:var(--d,0s)}
+.btn{overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn:hover::after{left:130%}
+.btn:not(.ghost):hover{box-shadow:0 0 0 4px #ffc46b22,0 16px 44px #ff8a4c66,inset 0 1px 0 #ffffff80}
+.btn.vio:hover{box-shadow:0 0 0 4px #a78bfa22,0 16px 44px #8b6cf066,inset 0 1px 0 #ffffff80}
+.cell .t,.bul i{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.cell:hover .t{transform:translateY(-2px) rotate(-6deg);box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #ffc46b22}
+.steps .n{animation:bob 3s ease-in-out infinite}
+.steps li:nth-child(2) .n{animation-delay:.4s}.steps li:nth-child(3) .n{animation-delay:.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.art img{animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:scale(1.08) translateY(var(--py,0px))}50%{transform:scale(1.08) translateY(calc(var(--py,0px) - 10px))}}
+.plans-head img{animation:float 10s ease-in-out infinite}
+
+/* телефон с экранами мини-приложения */
+.art.has-phone img{filter:brightness(.55) saturate(1.1)}
+.phone{position:absolute;left:50%;top:50%;width:41.8%;aspect-ratio:9/18.5;transform:translate(-50%,-50%) rotate(-4deg);border-radius:34px;padding:8px;
+  background:#05060a;border:1px solid #2c3045;box-shadow:0 30px 80px #000c,0 0 0 5px #10121b,0 0 60px #ffc46b22;animation:phonefloat 7s ease-in-out infinite}
+@keyframes phonefloat{0%,100%{transform:translate(-50%,-50%) rotate(-4deg)}50%{transform:translate(-50%,-53%) rotate(-2deg)}}
+.phone .scr{position:relative;height:100%;border-radius:27px;overflow:hidden;background:#0a0b12}
+.slides{display:flex;height:100%;width:300%;animation:slide 12s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes slide{0%,28%{transform:translateX(0)}33.3%,61%{transform:translateX(-33.333%)}66.6%,94%{transform:translateX(-66.666%)}100%{transform:translateX(0)}}
+.sl{width:33.333%;height:100%;padding:16px 12px 52px;display:flex;flex-direction:column;gap:8px;font-size:11px}
+.sl h4{font-size:13px;font-weight:800;color:var(--text);margin-bottom:2px}
+.pb{height:58px;border-radius:12px;background:linear-gradient(120deg,#2b1c3f,#6a3c7d 45%,#ffb35c);position:relative}
+.pa{position:absolute;left:10px;bottom:-16px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3d6,#ffc46b 60%,#ff9a4f);box-shadow:0 0 0 3px #0a0b12,0 0 0 4.5px var(--sun)}
+.pn{margin-top:20px;font-weight:800;font-size:14px;background:linear-gradient(90deg,var(--sun),#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pt{color:var(--mute);font-size:10px}
+.chips{display:flex;gap:4px}.chips span{font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px;background:#211a17;color:var(--sun);border:1px solid #6b5230}
+.chips span.v{background:#1d1730;color:var(--vio);border-color:#574a86}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{padding:8px;border-radius:10px;background:#12141f;border:1px solid var(--line);color:var(--mute);font-size:9.5px}
+.g2 b{display:block;color:var(--text);font-size:12px}
+.box{display:grid;place-items:center;height:96px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#3a2a5a,#12141f 70%);border:1px solid #574a86;color:var(--vio)}
+.box .ic{width:46px;height:46px;animation:shake 2.4s ease-in-out infinite}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}85%{transform:rotate(-5deg)}90%{transform:rotate(4deg)}}
+.odds{display:grid;gap:4px}
+.odds div{display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#12141f;border:1px solid var(--line);color:var(--mute);font-size:10px}
+.odds b{color:var(--lil)}.odds b .ic{width:12px;height:12px}
+.mbtn{margin-top:auto;padding:8px;border-radius:10px;text-align:center;font-weight:750;font-size:11px;background:linear-gradient(180deg,#ffd08a,var(--ember));color:#2a1200}
+.lot{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;background:#12141f;border:1px solid var(--line)}
+.lot i{width:28px;height:28px;border-radius:8px;flex:none}
+.lot div{flex:1;color:var(--mute);font-size:9.5px}.lot b{display:block;color:var(--text);font-size:11px}
+.lot span{color:var(--sun);font-weight:750;font-size:11px}
+.tb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:9px 4px 11px;background:#12141f;border-top:1px solid var(--line);color:var(--lil)}
+.tb .ic{width:17px;height:17px;opacity:.45}
+.tb span{animation:tabon 12s steps(1) infinite;opacity:.45}
+.tb .ic{opacity:1}
+.tb span:nth-child(2){animation-name:tab1}.tb span:nth-child(3){animation-name:tab2}.tb span:nth-child(4){animation-name:tab3}
+@keyframes tab1{0%{opacity:1;color:var(--sun)}33.3%{opacity:.45;color:var(--lil)}}
+@keyframes tab2{0%{opacity:.45}33.3%{opacity:1;color:var(--sun)}66.6%{opacity:.45;color:var(--lil)}}
+@keyframes tab3{0%{opacity:.45}66.6%{opacity:1;color:var(--sun)}}
+
+@media (prefers-reduced-motion:reduce){.hero-bg,.glow,.grad,.steps .n,.art img,.plans-head img,.phone,.slides,.box .ic,.tb span{animation:none}.hero-in>*{opacity:1;transform:none;animation:none}}
+
+/* белые кнопки */
+.btn:not(.ghost){background:linear-gradient(180deg,#ffffff,#e9eaf3);color:#0b0c14;box-shadow:0 10px 30px #ffffff22,inset 0 -1px 0 #0000001a}
+.btn:not(.ghost):hover{box-shadow:0 0 0 4px #ffffff1f,0 16px 44px #ffffff33,inset 0 -1px 0 #0000001a}
+.btn:not(.ghost)::after{background:linear-gradient(100deg,transparent,#ffc46b55,transparent)}
+/* галерея */
+.gal{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:44px;align-items:start}
+.gal-card-wrap{position:sticky;top:92px}
+.pcard{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#141729,#0b0d19);border:1px solid var(--line2);box-shadow:0 30px 80px #0008;padding-bottom:18px}
+.pc-banner{aspect-ratio:520/162;overflow:hidden}
+.pc-banner img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.pc-ava{width:132px;height:132px;margin:-62px auto 0;position:relative;border-radius:50%;background:#12152a}
+.pc-ava img{width:100%;height:100%;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
+.pc-nick{height:84px;margin:2px auto 0;width:252px}
+.pc-nick img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.pc-tags{display:flex;justify-content:center;gap:8px;margin-top:2px}
+.pc-tags span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:#ffffff0d;border:1px solid var(--line2);color:var(--moon)}
+.pc-tags span.g{color:var(--sun);border-color:#ffc46b55;background:#ffc46b14}
+.pc-sel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 16px 0}
+.pc-sel div{padding:9px 10px;border-radius:14px;background:#ffffff08;border:1px solid var(--line)}
+.pc-sel small{display:block;color:var(--dim);font-size:11.5px}
+.pc-sel b{display:block;font-size:13px;line-height:1.25}
+.gal-note{color:var(--dim);font-size:14px;margin-top:12px;text-align:center}
+.gtabs{display:inline-flex;gap:6px;padding:5px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line)}
+.gtabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;font-weight:700;font-size:15px;color:var(--mute);transition:background .2s,color .2s}
+.gtabs button.on{background:#fff;color:#0b0c14}
+.gtabs button:focus-visible{outline:2px solid var(--sun)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:16px}
+.gi{all:unset;cursor:pointer;display:block;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#141729,#0b0d19);border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.gi:hover{transform:translateY(-3px);border-color:var(--line2)}
+.gi.on{border-color:#fff;box-shadow:0 0 0 3px #ffffff26}
+.gi:focus-visible{outline:2px solid var(--sun)}
+.gi .ph{height:96px;display:grid;place-items:center;overflow:hidden}
+.gi .ph img{width:100%;height:100%;object-fit:cover}
+.gi.frame .ph img{width:96px;height:96px;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
+.gi .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px 11px}
+.gi b{font-size:14px;line-height:1.2}
+.rar{flex:none;font-size:11px;font-weight:750;padding:3px 8px;border-radius:99px;border:1px solid}
+.rar.c{color:#b9c0d8;border-color:#ffffff24}
+.rar.r{color:#8fc2ff;border-color:#8fc2ff55;background:#8fc2ff12}
+.rar.e{color:var(--vio);border-color:#cdb8ff55;background:#cdb8ff12}
+.rar.l{color:var(--sun);border-color:#ffc46b66;background:#ffc46b14}
+.more-cmp{display:flex;justify-content:center;margin-top:22px}
+@media (max-width:900px){.gal{grid-template-columns:1fr}.gal-card-wrap{position:static;max-width:380px;margin:0 auto}}
+@media (max-width:520px){.ggrid{grid-template-columns:repeat(2,1fr)}.gi .ph{height:80px}.gi .meta{flex-direction:column;align-items:flex-start;gap:6px}.gi.frame .ph img{width:80px;height:80px}.gtabs button{padding:9px 12px}}
+/* язык */
+.lang{all:unset;cursor:pointer;display:inline-grid;place-items:center;min-width:44px;height:38px;padding:0 10px;border-radius:12px;font-weight:800;font-size:13.5px;letter-spacing:.06em;color:var(--text);background:#ffffff0d;border:1px solid var(--line2);transition:background .2s}
+.lang:hover{background:#ffffff1a}.lang:focus-visible{outline:2px solid var(--sun)}
+header .lang{margin-left:-6px}
+@media (max-width:860px){header .lang{margin-left:auto}header .btn{margin-left:0}}
+.logo,header .btn{white-space:nowrap}
+@media (max-width:520px){header .wrap{gap:10px}header .btn{padding:8px 13px;font-size:14px}.lang{min-width:38px;height:36px;padding:0 8px}.logo{font-size:16px}.logo svg{width:26px;height:26px}}
+/* страница сравнения */
+.cmp-page section{padding-top:120px}
+.back{display:block;width:max-content;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:26px}.back:hover{color:var(--text)}
+.cmp-h1{font-size:clamp(40px,6vw,68px)}
+.cmp-pick{display:inline-flex;gap:6px;padding:5px;margin-top:28px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line)}
+.cmp-pick button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;font-weight:700;font-size:15px;color:var(--mute)}
+.cmp-pick button.on{background:#fff;color:#0b0c14}
+.ctbl{margin-top:34px;border-radius:26px;background:linear-gradient(180deg,#13151f,#0d0e16);border:1px solid var(--line);overflow:auto;max-height:none}
+.ctbl table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:15px}
+.ctbl th,.ctbl td{padding:14px 14px;border-bottom:1px solid var(--line);text-align:center}
+.ctbl tbody th[scope=row]{text-align:left;font-weight:550;color:var(--text);max-width:320px;text-transform:none;letter-spacing:0;font-size:15px}
+.ctbl thead th{position:sticky;top:0;z-index:2;background:#11131c;padding:20px 14px 16px;vertical-align:bottom}
+.ctbl thead th:first-child,.ctbl tbody th[scope=row],.ctbl tfoot th{position:sticky;left:0;z-index:1;background:#10121b}
+.ctbl thead th:first-child{z-index:3}
+.pn{display:flex;align-items:center;justify-content:center;gap:7px;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+.g .pn{color:var(--sun)}.v .pn{color:var(--vio)}
+.pp{display:block;margin-top:4px;color:var(--mute);font-size:13px;font-weight:600}
+.grp th{text-align:left!important;padding:22px 14px 10px;color:var(--sun);font-size:12.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;background:transparent}
+.grp th .ic{width:15px;height:15px;margin-right:6px}
+.ctbl td.y{color:var(--ok)}.ctbl td.y .ic{width:19px;height:19px}
+.ctbl td.n{color:#3d4258}
+.ctbl td:not(.y) .ic{width:15px;height:15px;color:var(--sun)}
+.ctbl td.y .ic{color:var(--ok)}
+.pn,.pp{text-transform:none;letter-spacing:0}
+.ctbl tbody tr:not(.grp):hover th,.ctbl tbody tr:not(.grp):hover td{background:#ffffff06}
+.ctbl[data-hl="1"] .c1,.ctbl[data-hl="2"] .c2,.ctbl[data-hl="3"] .c3{background:#ffffff08}
+.ctbl[data-hl="2"] thead .c2{box-shadow:inset 0 3px 0 var(--sun)}
+.ctbl[data-hl="3"] thead .c3{box-shadow:inset 0 3px 0 var(--vio)}
+.ctbl[data-hl="1"] thead .c1{box-shadow:inset 0 3px 0 #fff}
+.ctbl tfoot td,.ctbl tfoot th{border-bottom:0;padding:18px 10px 22px}
+.btn.sm{min-height:42px;padding:8px 18px;font-size:15px;border-radius:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:750;border:1px solid}
+.badge.g{color:var(--sun);border-color:#ffc46b66;background:#ffc46b14}
+.badge.v{color:var(--vio);border-color:#cdb8ff66;background:#cdb8ff14}
+.cmp-note{color:var(--dim);font-size:14px;margin:16px 4px 0}
+@media (max-width:640px){.ctbl table{min-width:0;font-size:13px;table-layout:fixed}.ctbl thead th:first-child{width:32%}.ctbl th,.ctbl td{padding:11px 5px}.ctbl tbody th[scope=row]{width:34%;max-width:none;font-size:13px;padding-left:12px}.ctbl thead th{padding:16px 4px 12px}.pn{font-size:13px;flex-direction:column;gap:3px}.pp{font-size:11px}.grp th{padding-left:12px!important}.cmp-pick{display:flex}.cmp-pick button{flex:1;justify-content:center;padding:9px 6px;font-size:13.5px;white-space:nowrap}.cmp-pick .ic{display:none}.btn.sm{padding:8px 10px;font-size:13px;min-height:38px}.badge{font-size:11px;padding:2px 7px}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Eclipse nova">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="lg" cx=".42" cy=".4"><stop offset="0" stop-color="#fff3d6"/><stop offset=".7" stop-color="#ffc46b"/><stop offset="1" stop-color="#ff9a4f"/></radialGradient></defs>
+        <circle cx="16" cy="16" r="15" fill="#ff8a4c" opacity=".2"/><circle cx="16" cy="16" r="10" fill="url(#lg)"/><circle cx="13" cy="16" r="10" fill="#07080d"/></svg>
+      Eclipse nova
+    </a>
+    <nav aria-label="Разделы">
+      <a href="./#catch">Ловец</a>
+      <a href="./#features">Возможности</a>
+      <a href="./#app">Мини-приложение</a>
+      <a href="./#gallery">Галерея</a>
+      <a href="./#plans">Тарифы</a>
+      <a href="./#faq">Вопросы</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+    <a class="btn" href="https://t.me/Eclipse_nova_bot">Открыть бота</a>
+  </div>
+</header>
+
+<main id="top" class="cmp-page">
+  <div class="wrap">
+    <section class="cmp-hero">
+      <a class="back" href="./#plans">← На главную</a>
+      <div class="kicker"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="4" y="13" width="4" height="7.5" rx="1"/><rect x="10" y="8.5" width="4" height="12" rx="1"/><rect x="16" y="4" width="4" height="16.5" rx="1"/></g></svg>Тарифы</div>
+      <h1 class="cmp-h1">Сравнить тарифы</h1>
+      <p class="lead" style="margin-top:16px;max-width:600px">Всё, что входит в каждый тариф, в одной таблице. Оплата звёздами Telegram, ничего не продлевается само.</p>
+      <div class="cmp-pick" role="tablist" aria-label="Выделить тариф">
+        <button data-c="1"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 3.8 6.6 6.6 0 0 0 20 14.5z"/><circle cx="17.5" cy="5" r=".8" fill="currentColor" stroke="none"/><circle cx="20.5" cy="8.5" r=".6" fill="currentColor" stroke="none"/></g></svg>Обычный</button>
+        <button data-c="2" class="on"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg>Eclipse +</button>
+        <button data-c="3"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/><path d="M19.5 2.5v3M18 4h3"/></g></svg>Eclipse max</button>
+      </div>
+    </section>
+
+    <div class="ctbl" id="ctbl" data-hl="2">
+      <table>
+        <thead>
+          <tr><th scope="col"></th>
+            <th scope="col" class="c1"><span class="pn"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 3.8 6.6 6.6 0 0 0 20 14.5z"/><circle cx="17.5" cy="5" r=".8" fill="currentColor" stroke="none"/><circle cx="20.5" cy="8.5" r=".6" fill="currentColor" stroke="none"/></g></svg>Обычный</span><span class="pp">5 дней бесплатно</span></th>
+            <th scope="col" class="c2 g"><span class="pn"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg>Eclipse +</span><span class="pp">от 15 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></span></th>
+            <th scope="col" class="c3 v"><span class="pn"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/><path d="M19.5 2.5v3M18 4h3"/></g></svg>Eclipse max</span><span class="pp">от 25 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></span></th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><th colspan="4" scope="colgroup"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg>Цена</th></tr>
+          <tr><th scope="row">Пробный период</th><td class="c1">5 дней</td><td class="c2 n">—</td><td class="c3 n">—</td></tr>
+          <tr><th scope="row">С Telegram Premium</th><td class="c1">бесплатно</td><td class="c2 n">—</td><td class="c3 n">—</td></tr>
+          <tr><th scope="row">2 недели</th><td class="c1 num">10 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td><td class="c2 n">—</td><td class="c3 n">—</td></tr>
+          <tr><th scope="row">Неделя</th><td class="c1 n">—</td><td class="c2 num">15 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td><td class="c3 num">25 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td></tr>
+          <tr><th scope="row">Месяц</th><td class="c1 n">—</td><td class="c2 num">50 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td><td class="c3 num">75 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td></tr>
+          <tr><th scope="row">Год</th><td class="c1 n">—</td><td class="c2 num">125 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td><td class="c3 num">200 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td></tr>
+          <tr><th scope="row">Навсегда</th><td class="c1 n">—</td><td class="c2 num">250 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td><td class="c3 num">425 <svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg></td></tr>
+
+          <tr class="grp"><th colspan="4" scope="colgroup"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></g></svg>Ловец</th></tr>
+          <tr><th scope="row">Удалённые и изменённые сообщения</th><td class="c1 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c2 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><th scope="row">Хранение сообщений</th><td class="c1 num">7 дн.</td><td class="c2 num">30 дн.</td><td class="c3 num">30 дн.</td></tr>
+          <tr><th scope="row">Архив: диалоги с поиском, удалённое и текст до правки</th><td class="c1 n">—</td><td class="c2 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><th scope="row">Анализ и экспорт чата</th><td class="c1 n">—</td><td class="c2 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+
+          <tr class="grp"><th colspan="4" scope="colgroup"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/></g></svg>Ответы и сообщения</th></tr>
+          <tr><th scope="row">Мут и автоответчик</th><td class="c1 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c2 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><th scope="row">Шаблоны и напоминания</th><td class="c1 num">50</td><td class="c2 num">90</td><td class="c3 num">90</td></tr>
+          <tr><th scope="row">Автоответы по словам</th><td class="c1 n">—</td><td class="c2 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><th scope="row">Отложенная отправка</th><td class="c1 n">—</td><td class="c2 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+
+          <tr class="grp"><th colspan="4" scope="colgroup"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.8" cy="8.2" r="1.3" fill="currentColor"/><circle cx="8.2" cy="15.8" r="1.3" fill="currentColor"/></g></svg>Развлечения</th></tr>
+          <tr><th scope="row">Игры вдвоём</th><td class="c1 num">2</td><td class="c2 num">3</td><td class="c3 num">6</td></tr>
+          <tr><th scope="row">Секреты и капсулы</th><td class="c1 n">—</td><td class="c2 n">—</td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+          <tr><th scope="row">Голосования и таймеры</th><td class="c1 n">—</td><td class="c2 n">—</td><td class="c3 y"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.3l3 3 6-6.3"/></g></svg></td></tr>
+
+          <tr class="grp"><th colspan="4" scope="colgroup"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H17a3.5 3.5 0 0 0 3.5-3.5c0-4.7-3.8-8.5-8.5-8.5z"/><circle cx="8" cy="11" r="1.3" fill="#fff" stroke="none"/><circle cx="11" cy="7.5" r="1.3" fill="#fff" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="#fff" stroke="none"/></g></svg>Оформление</th></tr>
+          <tr><th scope="row">Темы меню</th><td class="c1 n">—</td><td class="c2 num">6</td><td class="c3 num">10</td></tr>
+          <tr><th scope="row">Значок в профиле</th><td class="c1 n">—</td><td class="c2"><span class="badge g">Eclipse +</span></td><td class="c3"><span class="badge v">Eclipse max</span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row"></th>
+            <td class="c1"><a class="btn ghost sm" href="https://t.me/Eclipse_nova_bot">Начать</a></td>
+            <td class="c2"><a class="btn sm" href="https://t.me/Eclipse_nova_bot?start=vip">Выбрать</a></td>
+            <td class="c3"><a class="btn vio sm" href="https://t.me/Eclipse_nova_bot?start=vip">Выбрать</a></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="cmp-note">За каждого друга 3 дня доступа или 1 день Eclipse +, до 10 бонусов за 30 дней.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Eclipse nova. Бот в альфа-версии.</span>
+    <span class="links"><a href="https://t.me/Eclipse_nova_bot">@Eclipse_nova_bot</a><a href="https://t.me/EclipseNovaBott">Канал</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const h = document.getElementById("hdr"); h.classList.add("solid");
+  const t = document.getElementById("ctbl");
+  document.querySelectorAll(".cmp-pick button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".cmp-pick button").forEach(x => x.classList.toggle("on", x === b));
+    t.dataset.hl = b.dataset.c;
+    const c = t.querySelector("thead .c" + b.dataset.c);
+    t.scrollTo({ left: Math.max(0, c.offsetLeft - t.querySelector("thead th").offsetWidth), behavior: "smooth" });
+  });
+})();
+</script>
+<script>
+(() => {
+  const EN = {"Eclipse nova — ничего не пропадёт из ваших чатов": "Eclipse nova — nothing disappears from your chats", "Eclipse nova: Telegram Business бот. Ловит удалённые и изменённые сообщения, автоответчик, около 285 команд и мини-приложение.": "Eclipse nova: a Telegram Business bot. Catches deleted and edited messages, auto-reply, about 285 commands and a mini app.", "Telegram-бот, который ловит удалённые и изменённые сообщения.": "A Telegram bot that catches deleted and edited messages.", "Разделы": "Sections", "Ловец": "Catcher", "Возможности": "Features", "Мини-приложение": "Mini app", "Галерея": "Gallery", "Тарифы": "Plans", "Вопросы": "FAQ", "Открыть бота": "Open the bot", "Солнечное затмение": "Solar eclipse", "Ничего не пропадёт": "Nothing disappears", "из ваших чатов": "from your chats", "Eclipse nova ловит удалённые и изменённые сообщения собеседников, отвечает за вас, пока вы заняты, и добавляет в личные чаты сотни команд.": "Eclipse nova catches messages your contacts delete or edit, replies for you while you're busy, and adds hundreds of commands to private chats.", "Открыть в Telegram": "Open in Telegram", "Канал бота": "Bot channel", "5 дней бесплатно": "5 days free", "С Premium бесплатно": "Free with Premium", "Оплата без автосписаний": "No auto-renewal", "команд с точкой": "dot commands", "5 дней": "5 days", "бесплатно для всех": "free for everyone", "от 10": "from 10", "звёзд за 2 недели": "stars for 2 weeks", "профиль, боксы, рынок": "profile, boxes, market", "Ловец · бесплатно": "Catcher · free", "Удалили сообщение? Вы всё равно его увидите": "Message deleted? You'll still see it", "Как только собеседник удалит или поправит сообщение в личном чате, бот сразу пришлёт вам, что там было.": "As soon as someone deletes or edits a message in a private chat, the bot sends you what it said.", "Удалённые сообщения": "Deleted messages", "Текст и медиа, которые стёрли.": "Text and media that were erased.", "Изменённые сообщения": "Edited messages", "Текст до правки рядом с новым.": "The original text next to the new one.", "Архив в Eclipse +": "Archive in Eclipse +", "Диалоги с поиском, всё в одном месте.": "Searchable chats, all in one place.", "Всё прямо в переписке": "Everything right in your chats", "Автоответчик": "Auto-reply", "Сам ответит, когда вы заняты или спите. Мут чатов и автоответы по словам.": "Replies for you when you're busy or asleep. Chat mute and keyword replies.", "Команды с точкой": "Dot commands", "Пишете команду в личном чате, бот отвечает на месте. Около 285 команд.": "Type a command in a private chat and the bot answers right there. About 285 commands.", "Голосовые в текст": "Voice to text", "Команда .text расшифрует голосовое сообщение.": "The .text command transcribes a voice message.", "Двойник": "Twin", ".twin мгновенно отвечает на приветствия и благодарности.": ".twin instantly replies to greetings and thanks.", "Игры вдвоём": "Two-player games", "Мини-игры с другом прямо в чате. Например, снежки.": "Mini games with a friend right in the chat, like snowballs.", "Подключение": "Setup", "Как подключить бота": "How to connect the bot", "Сначала нажмите «Старт» в": "First tap “Start” in", "и примите условия. Дальше 6 простых шагов.": "and accept the terms. Then 6 simple steps.", "Видео: как подключить бота": "Video: how to connect the bot", "Откройте": "Open", "Настройки": "Settings", "Нажмите": "Tap", "Изменить": "Edit", "справа вверху": "in the top right", "Автоматизация чатов": "Chat automation", "Впишите": "Enter", "и нажмите": "and tap", "Добавить": "Add", "Выберите чаты и включите": "Choose chats and turn on", "Отвечать на сообщения": "Reply to messages", ": без этого не работают команды и автоответчик. Для .mute и .clean включите ещё удаление сообщений": ": commands and auto-reply need it. For .mute and .clean, also allow deleting messages", "Бот пришлёт «Бот подключён». Напишите в личном чате": "The bot will say “Bot connected”. Type in a private chat", ", и сообщение станет ответом «Понг!»": ", and the message turns into “Pong!”", "Нет такого пункта? Обновите Telegram. В старых версиях: Настройки → Telegram для бизнеса → Чат-боты. Отключить бота можно там же.": "Can't find it? Update Telegram. In older versions: Settings → Telegram Business → Chatbots. You can disconnect the bot there too.", "Хранитель затмения": "Eclipse Keeper", "монеты": "coins", "ур. 14": "lvl 14", "уровень": "level", "питомец": "pet", "рамка": "frame", "Боксы": "Boxes", "Баннеры": "Banners", "Рамки": "Frames", "Ники": "Nicks", "Питомцы": "Pets", "Открыть бокс": "Open box", "Рынок": "Market", "Баннер «Аврора»": "Banner “Aurora”", "3 дня": "3 days", "Рамка «Иней»": "Frame “Hoarfrost”", "2 дня": "2 days", "Ник «Сумерки»": "Nick “Twilight”", "1 день": "1 day", "Питомец «Лис»": "Pet “Fox”", "Свой профиль внутри Telegram": "Your own profile inside Telegram", "Команда /app открывает мини-приложение: подписки, профиль, боксы и рынок вещей.": "The /app command opens the mini app: subscriptions, profile, boxes and an item market.", "Оформление": "Style", "Баннер, цветной ник, рамка, питомец, титул.": "Banner, colored nick, frame, pet, title.", "Вещи для профиля, есть редкие.": "Profile items, some of them rare.", "Обмен вещами за монеты с другими.": "Trade items for coins with others.", "Таблица лидеров": "Leaderboard", "Видно оформление каждого.": "Everyone's style is on show.", "Примерьте оформление": "Try on a look", "Баннеры, ники и рамки новогоднего сезона. Нажмите на вещь, и она появится на карточке профиля.": "Banners, nicks and frames from the New Year season. Tap an item to see it on the profile card.", "Новый год 2027": "New Year 2027", "Баннер": "Banner", "Северное сияние": "Northern Lights", "Ник": "Nick", "Золото": "Gold", "Рамка": "Frame", "Сияние": "Aurora", "Вещи выпадают в боксах, продаются в магазине дня и на рынке.": "Items drop from boxes and are sold in the daily shop and on the market.", "Оплата звёздами, один раз": "Pay with stars, once", "Ничего не продлевается само. Чем дольше тариф, тем выгоднее.": "Nothing renews by itself. Longer plans are better value.", "Обычный": "Basic", "Ловец, автоответчик и команды.": "Catcher, auto-reply and commands.", "Пробный период": "Free trial", "С Telegram Premium": "With Telegram Premium", "бесплатно": "free", "2 недели": "2 weeks", "Начать бесплатно": "Start for free", "Популярный": "Popular", "Архив, автоответы по словам, отложенная отправка.": "Archive, keyword replies, scheduled sending.", "Неделя": "Week", "Месяц": "Month", "Год": "Year", "Навсегда": "Forever", "Выбрать Eclipse +": "Choose Eclipse +", "Всё из Eclipse + и ещё больше.": "Everything in Eclipse + and more.", "Выбрать Eclipse max": "Choose Eclipse max", "Возможность": "Feature", "Удалённые и изменённые": "Deleted and edited", "Мут и автоответчик": "Mute and auto-reply", "Хранение сообщений": "Message storage", "7 дн.": "7 days", "30 дн.": "30 days", "Шаблоны и напоминания": "Templates and reminders", "Автоответы по словам": "Keyword replies", "Отложенная отправка": "Scheduled sending", "Архив удалённых": "Deleted archive", "Анализ и экспорт чата": "Chat analysis and export", "Темы меню": "Menu themes", "Секреты и капсулы": "Secrets and capsules", "Голосования и таймеры": "Polls and timers", "Подробное сравнение тарифов": "Detailed plan comparison", "Зовите друзей": "Invite friends", "За каждого друга 3 дня доступа или 1 день Eclipse +. До 10 бонусов за 30 дней.": "For each friend: 3 days of access or 1 day of Eclipse +. Up to 10 bonuses per 30 days.", "Новости в": "News in", ". За подписку один раз 300 монет.": ". Subscribe once and get 300 coins.", "Новый год до 7 января": "New Year until January 7", "Адвент-ёлка, снежинки, новогодний бокс, магазин дня и топ с призами.": "Advent tree, snowflakes, a New Year box, daily shop and a leaderboard with prizes.", "Частые вопросы": "FAQ", "Сколько стоит обычный доступ?": "How much is basic access?", "Пока у вас действует Telegram Premium, обычный доступ бесплатный. Без него: 5 дней пробно, дальше 10 звёзд за 2 недели.": "While you have Telegram Premium, basic access is free. Without it: a 5-day trial, then 10 stars for 2 weeks.", "Бот видит удалённые сообщения во всех чатах?": "Does the bot see deleted messages in all chats?", "Только в личных чатах, где подключён бот через Telegram Business. Группы и каналы не затрагиваются.": "Only in private chats where the bot is connected through Telegram Business. Groups and channels are not affected.", "Как оплатить подписку?": "How do I pay for a subscription?", "Звёздами Telegram прямо в боте или в мини-приложении. Оплата разовая, ничего не списывается автоматически.": "With Telegram stars, right in the bot or the mini app. It's a one-time payment, nothing is charged automatically.", "Можно удалить свои данные?": "Can I delete my data?", "Да. В главном меню «Управление», затем «Стереть мои данные». Личные данные в базе хранятся зашифрованными.": "Yes. In the main menu open “Управление”, then “Стереть мои данные”. Personal data is stored encrypted.", "Что такое монеты?": "What are coins?", "Внутренняя валюта бота. Их получают за активность и тратят в мини-приложении. Передать монеты можно только через рынок, продавать их за деньги запрещено.": "The bot's in-app currency. You earn them by being active and spend them in the mini app. Coins can only be passed on through the market; selling them for money is not allowed.", "Попробуйте": "Try it", "Подключите Eclipse nova за минуту и больше не гадайте, что было в удалённом сообщении.": "Connect Eclipse nova in a minute and stop guessing what a deleted message said.", "Канал": "Channel", "© 2026 Eclipse nova. Бот в альфа-версии.": "© 2026 Eclipse nova. The bot is in alpha.", "Сравнить тарифы · Eclipse nova": "Compare plans · Eclipse nova", "← На главную": "← Home", "Сравнить тарифы": "Compare plans", "Всё, что входит в каждый тариф, в одной таблице. Оплата звёздами Telegram, ничего не продлевается само.": "Everything each plan includes, in one table. Paid with Telegram stars, nothing renews by itself.", "Выделить тариф": "Highlight a plan", "от 15": "from 15", "от 25": "from 25", "Цена": "Price", "Удалённые и изменённые сообщения": "Deleted and edited messages", "Архив: диалоги с поиском, удалённое и текст до правки": "Archive: searchable chats, deleted items and original text", "Ответы и сообщения": "Replies and messages", "Развлечения": "Fun", "Значок в профиле": "Profile badge", "Начать": "Start", "Выбрать": "Choose", "За каждого друга 3 дня доступа или 1 день Eclipse +, до 10 бонусов за 30 дней.": "For each friend: 3 days of access or 1 day of Eclipse +, up to 10 bonuses per 30 days.", "Ледяной дворец": "Ice Palace", "Бой курантов": "Midnight Chimes", "Гирлянда": "Garland", "Крампус": "Krampus", "Салют": "Fireworks", "Эльфы": "Elves", "Сани с оленями": "Reindeer Sleigh", "Снегопад": "Snowfall", "Ёлка": "Christmas Tree", "Ёлочные игрушки": "Ornaments", "Ледяной": "Icy", "Полночь": "Midnight", "Северный": "Northern", "Переливы": "Shimmer", "Иней": "Hoarfrost", "Олений": "Reindeer", "Снежный": "Snowy", "Пряник": "Gingerbread", "Леденец": "Candy Cane", "Ёлочный": "Fir", "Подарочный": "Gift", "Снеговик": "Snowman", "Мандарин": "Tangerine", "Цепи Крампуса": "Krampus Chains", "Северная звезда": "North Star", "Золотая": "Golden", "Олень": "Reindeer", "Снежная": "Snowy", "Венок": "Wreath", "Обычная": "Common", "Редкая": "Rare", "Эпическая": "Epic", "Легендарная": "Legendary"};
+  const orig = new WeakMap(), oattr = new WeakMap();
+  let lang = localStorage.getItem("en_lang") || "ru";
+  const tr = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest("script,style") ? 2 : 1 });
+    for (let n; (n = w.nextNode());) {
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const o = orig.get(n), k = o.replace(/\s+/g, " ").trim();
+      if (!k) continue;
+      n.nodeValue = lang === "en" && EN[k] ? o.match(/^\s*/)[0] + EN[k] + o.match(/\s*$/)[0] : o;
+    }
+    const els = root.querySelectorAll ? [root, ...root.querySelectorAll("[alt],[aria-label],[title],meta[content]")] : [];
+    for (const el of els) for (const a of ["alt", "aria-label", "title", "content"]) {
+      if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+      const m = oattr.get(el) || {}; if (!(a in m)) { m[a] = el.getAttribute(a); oattr.set(el, m); }
+      const k = m[a].trim(); el.setAttribute(a, lang === "en" && EN[k] ? EN[k] : m[a]);
+    }
+  };
+  const apply = () => {
+    document.documentElement.lang = lang;
+    tr(document.body); tr(document.head);
+    if (!orig.has(document)) orig.set(document, document.title);
+    const t = orig.get(document); document.title = lang === "en" && EN[t] ? EN[t] : t;
+    const b = document.getElementById("lang"); if (b) b.textContent = lang === "en" ? "RU" : "EN";
+  };
+  window.__tr = el => tr(el);
+  const b = document.getElementById("lang");
+  if (b) b.onclick = () => { lang = lang === "en" ? "ru" : "en"; localStorage.setItem("en_lang", lang); apply(); };
+  if (lang === "en") apply();
+})();
+</script>
+</body>
+</html>

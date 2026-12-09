@@ -288,6 +288,53 @@ footer .links{display:flex;gap:22px}
 .btn:not(.ghost){background:linear-gradient(180deg,#ffffff,#e9eaf3);color:#0b0c14;box-shadow:0 10px 30px #ffffff22,inset 0 -1px 0 #0000001a}
 .btn:not(.ghost):hover{box-shadow:0 0 0 4px #ffffff1f,0 16px 44px #ffffff33,inset 0 -1px 0 #0000001a}
 .btn:not(.ghost)::after{background:linear-gradient(100deg,transparent,#ffc46b55,transparent)}
+/* галерея */
+.gal{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:44px;align-items:start}
+.gal-card-wrap{position:sticky;top:92px}
+.pcard{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#141729,#0b0d19);border:1px solid var(--line2);box-shadow:0 30px 80px #0008;padding-bottom:18px}
+.pc-banner{aspect-ratio:520/162;overflow:hidden}
+.pc-banner img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.pc-ava{width:132px;height:132px;margin:-62px auto 0;position:relative;border-radius:50%;background:#12152a}
+.pc-ava img{width:100%;height:100%;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
+.pc-nick{height:84px;margin:2px auto 0;width:252px}
+.pc-nick img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.pc-tags{display:flex;justify-content:center;gap:8px;margin-top:2px}
+.pc-tags span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:#ffffff0d;border:1px solid var(--line2);color:var(--moon)}
+.pc-tags span.g{color:var(--sun);border-color:#ffc46b55;background:#ffc46b14}
+.pc-sel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 16px 0}
+.pc-sel div{padding:9px 10px;border-radius:14px;background:#ffffff08;border:1px solid var(--line)}
+.pc-sel small{display:block;color:var(--dim);font-size:11.5px}
+.pc-sel b{display:block;font-size:13px;line-height:1.25}
+.gal-note{color:var(--dim);font-size:14px;margin-top:12px;text-align:center}
+.gtabs{display:inline-flex;gap:6px;padding:5px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line)}
+.gtabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;font-weight:700;font-size:15px;color:var(--mute);transition:background .2s,color .2s}
+.gtabs button.on{background:#fff;color:#0b0c14}
+.gtabs button:focus-visible{outline:2px solid var(--sun)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:16px}
+.gi{all:unset;cursor:pointer;display:block;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#141729,#0b0d19);border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.gi:hover{transform:translateY(-3px);border-color:var(--line2)}
+.gi.on{border-color:#fff;box-shadow:0 0 0 3px #ffffff26}
+.gi:focus-visible{outline:2px solid var(--sun)}
+.gi .ph{height:96px;display:grid;place-items:center;overflow:hidden}
+.gi .ph img{width:100%;height:100%;object-fit:cover}
+.gi.frame .ph img{width:96px;height:96px;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
+.gi .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px 11px}
+.gi b{font-size:14px;line-height:1.2}
+.rar{flex:none;font-size:11px;font-weight:750;padding:3px 8px;border-radius:99px;border:1px solid}
+.rar.c{color:#b9c0d8;border-color:#ffffff24}
+.rar.r{color:#8fc2ff;border-color:#8fc2ff55;background:#8fc2ff12}
+.rar.e{color:var(--vio);border-color:#cdb8ff55;background:#cdb8ff12}
+.rar.l{color:var(--sun);border-color:#ffc46b66;background:#ffc46b14}
+.more-cmp{display:flex;justify-content:center;margin-top:22px}
+@media (max-width:900px){.gal{grid-template-columns:1fr}.gal-card-wrap{position:static;max-width:380px;margin:0 auto}}
+@media (max-width:520px){.ggrid{grid-template-columns:repeat(2,1fr)}.gi .ph{height:80px}.gi .meta{flex-direction:column;align-items:flex-start;gap:6px}.gi.frame .ph img{width:80px;height:80px}.gtabs button{padding:9px 12px}}
+/* язык */
+.lang{all:unset;cursor:pointer;display:inline-grid;place-items:center;min-width:44px;height:38px;padding:0 10px;border-radius:12px;font-weight:800;font-size:13.5px;letter-spacing:.06em;color:var(--text);background:#ffffff0d;border:1px solid var(--line2);transition:background .2s}
+.lang:hover{background:#ffffff1a}.lang:focus-visible{outline:2px solid var(--sun)}
+header .lang{margin-left:-6px}
+@media (max-width:860px){header .lang{margin-left:auto}header .btn{margin-left:0}}
+.logo,header .btn{white-space:nowrap}
+@media (max-width:520px){header .wrap{gap:10px}header .btn{padding:8px 13px;font-size:14px}.lang{min-width:38px;height:36px;padding:0 8px}.logo{font-size:16px}.logo svg{width:26px;height:26px}}
 </style>
 </head>
 <body>
@@ -303,9 +350,11 @@ footer .links{display:flex;gap:22px}
       <a href="#catch">Ловец</a>
       <a href="#features">Возможности</a>
       <a href="#app">Мини-приложение</a>
+      <a href="#gallery">Галерея</a>
       <a href="#plans">Тарифы</a>
       <a href="#faq">Вопросы</a>
     </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
     <a class="btn" href="https://t.me/Eclipse_nova_bot">Открыть бота</a>
   </div>
 </header>
@@ -455,6 +504,38 @@ footer .links{display:flex;gap:22px}
       </div>
     </section>
 
+    <section id="gallery">
+      <div class="rv">
+        <div class="kicker"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H17a3.5 3.5 0 0 0 3.5-3.5c0-4.7-3.8-8.5-8.5-8.5z"/><circle cx="8" cy="11" r="1.3" fill="#fff" stroke="none"/><circle cx="11" cy="7.5" r="1.3" fill="#fff" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="#fff" stroke="none"/></g></svg>Галерея</div>
+        <h2>Примерьте оформление</h2>
+        <p class="lead" style="margin-top:14px">Баннеры, ники и рамки новогоднего сезона. Нажмите на вещь, и она появится на карточке профиля.</p>
+      </div>
+      <div class="gal rv">
+        <div class="gal-card-wrap">
+          <div class="pcard" id="pcard">
+            <div class="pc-banner"><img id="pcBanner" src="gal/c/banner_aur.jpg" alt=""></div>
+            <div class="pc-ava"><img id="pcFrame" src="gal/c/frame_aur.jpg" alt=""></div>
+            <div class="pc-nick"><img id="pcNick" src="gal/c/nick_gold.jpg" alt="Eclipse nova"></div>
+            <div class="pc-tags"><span class="g"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11.5L16 9l-1.5-5"/></g></svg>Eclipse +</span><span><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 2.5 6.5 9.5h3L5.5 15h4l-4 4.5h13l-4-4.5h4l-4-5.5h3z"/><path d="M12 19.5V22"/><circle cx="10" cy="12.5" r=".9" fill="#fff" stroke="none"/><circle cx="14" cy="16" r=".9" fill="#fff" stroke="none"/></g></svg>Новый год 2027</span></div>
+            <div class="pc-sel">
+              <div><small>Баннер</small><b id="selBanner">Северное сияние</b></div>
+              <div><small>Ник</small><b id="selNick">Золото</b></div>
+              <div><small>Рамка</small><b id="selFrame">Сияние</b></div>
+            </div>
+          </div>
+          <p class="gal-note">Вещи выпадают в боксах, продаются в магазине дня и на рынке.</p>
+        </div>
+        <div class="gal-pick">
+          <div class="gtabs" role="tablist">
+            <button role="tab" class="on" data-k="banner"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.8" fill="#fff" stroke="none"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></g></svg>Баннеры</button>
+            <button role="tab" data-k="nick"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></g></svg>Ники</button>
+            <button role="tab" data-k="frame"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></g></svg>Рамки</button>
+          </div>
+          <div class="ggrid" id="ggrid"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="plans">
       <div class="rv">
         <div class="kicker"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.8l-5.4 2.8 1.1-6-4.4-4.2 6-.9z"/></g></svg>Тарифы</div>
@@ -517,6 +598,7 @@ footer .links{display:flex;gap:22px}
           </tbody>
         </table>
       </div>
+      <div class="more-cmp rv"><a class="btn ghost" href="compare.html"><svg class="ic" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" color="currentColor"><rect x="4" y="13" width="4" height="7.5" rx="1"/><rect x="10" y="8.5" width="4" height="12" rx="1"/><rect x="16" y="4" width="4" height="16.5" rx="1"/></g></svg>Подробное сравнение тарифов</a></div>
     </section>
 
     <section>
@@ -606,6 +688,70 @@ footer .links{display:flex;gap:22px}
   document.querySelectorAll(".cell").forEach(c => c.addEventListener("pointermove", e => {
     const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px");
   }));
+  // галерея: примерка
+  const G = {
+    banner: [["aur","Северное сияние","r"],["palace","Ледяной дворец","l"],["chimes","Бой курантов","l"],["gar","Гирлянда","l"],["krampus","Крампус","l"],["fire","Салют","r"],["elves","Эльфы","r"],["sled","Сани с оленями","r"],["snow","Снегопад","l"],["tree","Ёлка","c"],["toys","Ёлочные игрушки","c"]],
+    nick: [["gold","Золото","r"],["icy","Ледяной","l"],["midn","Полночь","l"],["kramp","Крампус","l"],["north","Северный","e"],["grad","Переливы","r"],["frost","Иней","r"],["boom","Салют","r"],["deer","Олений","r"],["gar","Гирлянда","r"],["snow","Снежный","c"],["gin","Пряник","c"],["candy","Леденец","c"],["fir","Ёлочный","c"],["gift","Подарочный","c"],["snowman","Снеговик","c"],["tang","Мандарин","c"]],
+    frame: [["aur","Сияние","l"],["palace","Ледяной дворец","l"],["midn","Полночь","l"],["kramp","Крампус","l"],["kchain","Цепи Крампуса","l"],["gar","Гирлянда","l"],["north","Северная звезда","e"],["gold","Золотая","r"],["deer","Олень","r"],["snow","Снежная","c"],["candy","Леденец","c"],["holly","Венок","c"]]
+  };
+  const RAR = { c: "Обычная", r: "Редкая", e: "Эпическая", l: "Легендарная" };
+  const cur = { banner: "aur", nick: "gold", frame: "aur" };
+  const grid = document.getElementById("ggrid");
+  if (grid) {
+    const cap = { banner: "Banner", nick: "Nick", frame: "Frame" };
+    const draw = k => {
+      grid.innerHTML = G[k].map(([id, n, r]) =>
+        `<button class="gi ${k}${cur[k] === id ? " on" : ""}" data-id="${id}" data-k="${k}"><div class="ph"><img src="gal/c/${k}_${id}.jpg" alt="" loading="lazy"></div><div class="meta"><b>${n}</b><span class="rar ${r}">${RAR[r]}</span></div></button>`).join("");
+      if (window.__tr) window.__tr(grid);
+    };
+    document.querySelectorAll(".gtabs button").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".gtabs button").forEach(x => x.classList.toggle("on", x === b));
+      draw(b.dataset.k);
+    });
+    grid.onclick = e => {
+      const b = e.target.closest(".gi"); if (!b) return;
+      const k = b.dataset.k, id = b.dataset.id, it = G[k].find(x => x[0] === id);
+      cur[k] = id;
+      grid.querySelectorAll(".gi").forEach(x => x.classList.toggle("on", x === b));
+      document.getElementById("pc" + cap[k]).src = `gal/c/${k}_${id}.jpg`;
+      const s = document.getElementById("sel" + cap[k]); s.textContent = it[1];
+      if (window.__tr) window.__tr(s);
+    };
+    draw("banner");
+  }
+})();
+</script>
+<script>
+(() => {
+  const EN = {"Eclipse nova — ничего не пропадёт из ваших чатов": "Eclipse nova — nothing disappears from your chats", "Eclipse nova: Telegram Business бот. Ловит удалённые и изменённые сообщения, автоответчик, около 285 команд и мини-приложение.": "Eclipse nova: a Telegram Business bot. Catches deleted and edited messages, auto-reply, about 285 commands and a mini app.", "Telegram-бот, который ловит удалённые и изменённые сообщения.": "A Telegram bot that catches deleted and edited messages.", "Разделы": "Sections", "Ловец": "Catcher", "Возможности": "Features", "Мини-приложение": "Mini app", "Галерея": "Gallery", "Тарифы": "Plans", "Вопросы": "FAQ", "Открыть бота": "Open the bot", "Солнечное затмение": "Solar eclipse", "Ничего не пропадёт": "Nothing disappears", "из ваших чатов": "from your chats", "Eclipse nova ловит удалённые и изменённые сообщения собеседников, отвечает за вас, пока вы заняты, и добавляет в личные чаты сотни команд.": "Eclipse nova catches messages your contacts delete or edit, replies for you while you're busy, and adds hundreds of commands to private chats.", "Открыть в Telegram": "Open in Telegram", "Канал бота": "Bot channel", "5 дней бесплатно": "5 days free", "С Premium бесплатно": "Free with Premium", "Оплата без автосписаний": "No auto-renewal", "команд с точкой": "dot commands", "5 дней": "5 days", "бесплатно для всех": "free for everyone", "от 10": "from 10", "звёзд за 2 недели": "stars for 2 weeks", "профиль, боксы, рынок": "profile, boxes, market", "Ловец · бесплатно": "Catcher · free", "Удалили сообщение? Вы всё равно его увидите": "Message deleted? You'll still see it", "Как только собеседник удалит или поправит сообщение в личном чате, бот сразу пришлёт вам, что там было.": "As soon as someone deletes or edits a message in a private chat, the bot sends you what it said.", "Удалённые сообщения": "Deleted messages", "Текст и медиа, которые стёрли.": "Text and media that were erased.", "Изменённые сообщения": "Edited messages", "Текст до правки рядом с новым.": "The original text next to the new one.", "Архив в Eclipse +": "Archive in Eclipse +", "Диалоги с поиском, всё в одном месте.": "Searchable chats, all in one place.", "Всё прямо в переписке": "Everything right in your chats", "Автоответчик": "Auto-reply", "Сам ответит, когда вы заняты или спите. Мут чатов и автоответы по словам.": "Replies for you when you're busy or asleep. Chat mute and keyword replies.", "Команды с точкой": "Dot commands", "Пишете команду в личном чате, бот отвечает на месте. Около 285 команд.": "Type a command in a private chat and the bot answers right there. About 285 commands.", "Голосовые в текст": "Voice to text", "Команда .text расшифрует голосовое сообщение.": "The .text command transcribes a voice message.", "Двойник": "Twin", ".twin мгновенно отвечает на приветствия и благодарности.": ".twin instantly replies to greetings and thanks.", "Игры вдвоём": "Two-player games", "Мини-игры с другом прямо в чате. Например, снежки.": "Mini games with a friend right in the chat, like snowballs.", "Подключение": "Setup", "Как подключить бота": "How to connect the bot", "Сначала нажмите «Старт» в": "First tap “Start” in", "и примите условия. Дальше 6 простых шагов.": "and accept the terms. Then 6 simple steps.", "Видео: как подключить бота": "Video: how to connect the bot", "Откройте": "Open", "Настройки": "Settings", "Нажмите": "Tap", "Изменить": "Edit", "справа вверху": "in the top right", "Автоматизация чатов": "Chat automation", "Впишите": "Enter", "и нажмите": "and tap", "Добавить": "Add", "Выберите чаты и включите": "Choose chats and turn on", "Отвечать на сообщения": "Reply to messages", ": без этого не работают команды и автоответчик. Для .mute и .clean включите ещё удаление сообщений": ": commands and auto-reply need it. For .mute and .clean, also allow deleting messages", "Бот пришлёт «Бот подключён». Напишите в личном чате": "The bot will say “Bot connected”. Type in a private chat", ", и сообщение станет ответом «Понг!»": ", and the message turns into “Pong!”", "Нет такого пункта? Обновите Telegram. В старых версиях: Настройки → Telegram для бизнеса → Чат-боты. Отключить бота можно там же.": "Can't find it? Update Telegram. In older versions: Settings → Telegram Business → Chatbots. You can disconnect the bot there too.", "Хранитель затмения": "Eclipse Keeper", "монеты": "coins", "ур. 14": "lvl 14", "уровень": "level", "питомец": "pet", "рамка": "frame", "Боксы": "Boxes", "Баннеры": "Banners", "Рамки": "Frames", "Ники": "Nicks", "Питомцы": "Pets", "Открыть бокс": "Open box", "Рынок": "Market", "Баннер «Аврора»": "Banner “Aurora”", "3 дня": "3 days", "Рамка «Иней»": "Frame “Hoarfrost”", "2 дня": "2 days", "Ник «Сумерки»": "Nick “Twilight”", "1 день": "1 day", "Питомец «Лис»": "Pet “Fox”", "Свой профиль внутри Telegram": "Your own profile inside Telegram", "Команда /app открывает мини-приложение: подписки, профиль, боксы и рынок вещей.": "The /app command opens the mini app: subscriptions, profile, boxes and an item market.", "Оформление": "Style", "Баннер, цветной ник, рамка, питомец, титул.": "Banner, colored nick, frame, pet, title.", "Вещи для профиля, есть редкие.": "Profile items, some of them rare.", "Обмен вещами за монеты с другими.": "Trade items for coins with others.", "Таблица лидеров": "Leaderboard", "Видно оформление каждого.": "Everyone's style is on show.", "Примерьте оформление": "Try on a look", "Баннеры, ники и рамки новогоднего сезона. Нажмите на вещь, и она появится на карточке профиля.": "Banners, nicks and frames from the New Year season. Tap an item to see it on the profile card.", "Новый год 2027": "New Year 2027", "Баннер": "Banner", "Северное сияние": "Northern Lights", "Ник": "Nick", "Золото": "Gold", "Рамка": "Frame", "Сияние": "Aurora", "Вещи выпадают в боксах, продаются в магазине дня и на рынке.": "Items drop from boxes and are sold in the daily shop and on the market.", "Оплата звёздами, один раз": "Pay with stars, once", "Ничего не продлевается само. Чем дольше тариф, тем выгоднее.": "Nothing renews by itself. Longer plans are better value.", "Обычный": "Basic", "Ловец, автоответчик и команды.": "Catcher, auto-reply and commands.", "Пробный период": "Free trial", "С Telegram Premium": "With Telegram Premium", "бесплатно": "free", "2 недели": "2 weeks", "Начать бесплатно": "Start for free", "Популярный": "Popular", "Архив, автоответы по словам, отложенная отправка.": "Archive, keyword replies, scheduled sending.", "Неделя": "Week", "Месяц": "Month", "Год": "Year", "Навсегда": "Forever", "Выбрать Eclipse +": "Choose Eclipse +", "Всё из Eclipse + и ещё больше.": "Everything in Eclipse + and more.", "Выбрать Eclipse max": "Choose Eclipse max", "Возможность": "Feature", "Удалённые и изменённые": "Deleted and edited", "Мут и автоответчик": "Mute and auto-reply", "Хранение сообщений": "Message storage", "7 дн.": "7 days", "30 дн.": "30 days", "Шаблоны и напоминания": "Templates and reminders", "Автоответы по словам": "Keyword replies", "Отложенная отправка": "Scheduled sending", "Архив удалённых": "Deleted archive", "Анализ и экспорт чата": "Chat analysis and export", "Темы меню": "Menu themes", "Секреты и капсулы": "Secrets and capsules", "Голосования и таймеры": "Polls and timers", "Подробное сравнение тарифов": "Detailed plan comparison", "Зовите друзей": "Invite friends", "За каждого друга 3 дня доступа или 1 день Eclipse +. До 10 бонусов за 30 дней.": "For each friend: 3 days of access or 1 day of Eclipse +. Up to 10 bonuses per 30 days.", "Новости в": "News in", ". За подписку один раз 300 монет.": ". Subscribe once and get 300 coins.", "Новый год до 7 января": "New Year until January 7", "Адвент-ёлка, снежинки, новогодний бокс, магазин дня и топ с призами.": "Advent tree, snowflakes, a New Year box, daily shop and a leaderboard with prizes.", "Частые вопросы": "FAQ", "Сколько стоит обычный доступ?": "How much is basic access?", "Пока у вас действует Telegram Premium, обычный доступ бесплатный. Без него: 5 дней пробно, дальше 10 звёзд за 2 недели.": "While you have Telegram Premium, basic access is free. Without it: a 5-day trial, then 10 stars for 2 weeks.", "Бот видит удалённые сообщения во всех чатах?": "Does the bot see deleted messages in all chats?", "Только в личных чатах, где подключён бот через Telegram Business. Группы и каналы не затрагиваются.": "Only in private chats where the bot is connected through Telegram Business. Groups and channels are not affected.", "Как оплатить подписку?": "How do I pay for a subscription?", "Звёздами Telegram прямо в боте или в мини-приложении. Оплата разовая, ничего не списывается автоматически.": "With Telegram stars, right in the bot or the mini app. It's a one-time payment, nothing is charged automatically.", "Можно удалить свои данные?": "Can I delete my data?", "Да. В главном меню «Управление», затем «Стереть мои данные». Личные данные в базе хранятся зашифрованными.": "Yes. In the main menu open “Управление”, then “Стереть мои данные”. Personal data is stored encrypted.", "Что такое монеты?": "What are coins?", "Внутренняя валюта бота. Их получают за активность и тратят в мини-приложении. Передать монеты можно только через рынок, продавать их за деньги запрещено.": "The bot's in-app currency. You earn them by being active and spend them in the mini app. Coins can only be passed on through the market; selling them for money is not allowed.", "Попробуйте": "Try it", "Подключите Eclipse nova за минуту и больше не гадайте, что было в удалённом сообщении.": "Connect Eclipse nova in a minute and stop guessing what a deleted message said.", "Канал": "Channel", "© 2026 Eclipse nova. Бот в альфа-версии.": "© 2026 Eclipse nova. The bot is in alpha.", "Сравнить тарифы · Eclipse nova": "Compare plans · Eclipse nova", "← На главную": "← Home", "Сравнить тарифы": "Compare plans", "Всё, что входит в каждый тариф, в одной таблице. Оплата звёздами Telegram, ничего не продлевается само.": "Everything each plan includes, in one table. Paid with Telegram stars, nothing renews by itself.", "Выделить тариф": "Highlight a plan", "от 15": "from 15", "от 25": "from 25", "Цена": "Price", "Удалённые и изменённые сообщения": "Deleted and edited messages", "Архив: диалоги с поиском, удалённое и текст до правки": "Archive: searchable chats, deleted items and original text", "Ответы и сообщения": "Replies and messages", "Развлечения": "Fun", "Значок в профиле": "Profile badge", "Начать": "Start", "Выбрать": "Choose", "За каждого друга 3 дня доступа или 1 день Eclipse +, до 10 бонусов за 30 дней.": "For each friend: 3 days of access or 1 day of Eclipse +, up to 10 bonuses per 30 days.", "Ледяной дворец": "Ice Palace", "Бой курантов": "Midnight Chimes", "Гирлянда": "Garland", "Крампус": "Krampus", "Салют": "Fireworks", "Эльфы": "Elves", "Сани с оленями": "Reindeer Sleigh", "Снегопад": "Snowfall", "Ёлка": "Christmas Tree", "Ёлочные игрушки": "Ornaments", "Ледяной": "Icy", "Полночь": "Midnight", "Северный": "Northern", "Переливы": "Shimmer", "Иней": "Hoarfrost", "Олений": "Reindeer", "Снежный": "Snowy", "Пряник": "Gingerbread", "Леденец": "Candy Cane", "Ёлочный": "Fir", "Подарочный": "Gift", "Снеговик": "Snowman", "Мандарин": "Tangerine", "Цепи Крампуса": "Krampus Chains", "Северная звезда": "North Star", "Золотая": "Golden", "Олень": "Reindeer", "Снежная": "Snowy", "Венок": "Wreath", "Обычная": "Common", "Редкая": "Rare", "Эпическая": "Epic", "Легендарная": "Legendary"};
+  const orig = new WeakMap(), oattr = new WeakMap();
+  let lang = localStorage.getItem("en_lang") || "ru";
+  const tr = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest("script,style") ? 2 : 1 });
+    for (let n; (n = w.nextNode());) {
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const o = orig.get(n), k = o.replace(/\s+/g, " ").trim();
+      if (!k) continue;
+      n.nodeValue = lang === "en" && EN[k] ? o.match(/^\s*/)[0] + EN[k] + o.match(/\s*$/)[0] : o;
+    }
+    const els = root.querySelectorAll ? [root, ...root.querySelectorAll("[alt],[aria-label],[title],meta[content]")] : [];
+    for (const el of els) for (const a of ["alt", "aria-label", "title", "content"]) {
+      if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+      const m = oattr.get(el) || {}; if (!(a in m)) { m[a] = el.getAttribute(a); oattr.set(el, m); }
+      const k = m[a].trim(); el.setAttribute(a, lang === "en" && EN[k] ? EN[k] : m[a]);
+    }
+  };
+  const apply = () => {
+    document.documentElement.lang = lang;
+    tr(document.body); tr(document.head);
+    if (!orig.has(document)) orig.set(document, document.title);
+    const t = orig.get(document); document.title = lang === "en" && EN[t] ? EN[t] : t;
+    const b = document.getElementById("lang"); if (b) b.textContent = lang === "en" ? "RU" : "EN";
+  };
+  window.__tr = el => tr(el);
+  const b = document.getElementById("lang");
+  if (b) b.onclick = () => { lang = lang === "en" ? "ru" : "en"; localStorage.setItem("en_lang", lang); apply(); };
+  if (lang === "en") apply();
 })();
 </script>
 </body>
